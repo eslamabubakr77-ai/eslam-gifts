@@ -2,39 +2,38 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>استوديو إسلام الشامل للهدايا 🎁</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استوديو إسلام للهدايا التفاعلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0612;
-      --card: rgba(30, 14, 42, 0.9);
-      --primary: #ff4d7d;
-      --secondary: #ffb3c6;
-      --gold: #ffd166;
-      --text: #fff5f8;
-      --muted: #cbb2be;
-      --border: rgba(255, 179, 198, 0.22);
+      --bg: #0f0b14;
+      --panel: #191322;
+      --panel-2: #221930;
+      --text: #f8f5fc;
+      --muted: #b9afc9;
+      --accent: #ff5d8f;
+      --accent-2: #ff9ebb;
+      --border: rgba(255, 255, 255, 0.11);
+      --radius: 18px;
+      --font-main: 'Cairo', sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
 
     body {
-      font-family: 'Cairo', sans-serif;
-      background: radial-gradient(circle at top, #260b2e 0%, #0c0612 72%);
+      margin: 0;
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top right, #2a1736 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
-      padding: 20px 14px 80px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    #admin-lock {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: radial-gradient(circle at center, #2a0c32 0%, #09030d 100%);
+    .lock-screen {
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -43,751 +42,1275 @@
 
     .lock-card {
       width: 100%;
-      max-width: 380px;
-      background: var(--card);
+      max-width: 410px;
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 30px 22px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
     }
 
-    .lock-card h1 { font-size: 1.4rem; color: var(--secondary); margin: 10px 0 6px; }
-    .lock-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
+    .lock-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+    }
 
-    input, textarea, select {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(12, 5, 18, 0.84);
-      color: #fff;
-      font-family: 'Cairo', sans-serif;
+    .lock-card p {
+      margin: 0 0 20px;
+      color: var(--muted);
       font-size: 0.92rem;
-      outline: none;
-      margin-bottom: 10px;
-      transition: border-color 0.2s;
     }
 
-    input[type="color"] { height: 44px; padding: 4px 6px; cursor: pointer; }
-    input[type="range"] { padding: 4px 0; background: transparent; border: none; accent-color: var(--primary); }
-    input:focus, textarea:focus, select:focus { border-color: var(--primary); }
-    .ltr-input { direction: ltr; text-align: left; }
-
-    .btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--primary), #b51746);
-      color: #fff;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(255, 77, 125, 0.28);
+    .app {
+      display: none;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 70px;
     }
 
-    .btn:active { transform: scale(0.98); }
-    .btn-sm { width: auto; padding: 7px 12px; font-size: 0.8rem; border-radius: 10px; box-shadow: none; }
-    .btn-secondary { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border); box-shadow: none; }
-    .btn-add { background: rgba(74, 222, 128, 0.14); border: 1px dashed #4ade80; color: #86efac; box-shadow: none; margin-top: 6px; }
-    .btn-danger { background: rgba(248, 113, 113, 0.16); border: 1px solid rgba(248, 113, 113, 0.45); color: #fca5a5; box-shadow: none; }
-    .btn-gold { background: rgba(255, 209, 102, 0.16); border: 1px solid rgba(255, 209, 102, 0.45); color: var(--gold); box-shadow: none; }
+    .app.active { display: block; }
 
-    .wrapper { max-width: 760px; margin: 0 auto; display: none; }
-
-    .header {
-      text-align: center;
-      margin-bottom: 18px;
-      padding: 20px;
-      background: var(--card);
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 22px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
     }
 
-    .header h1 { font-size: 1.5rem; color: var(--secondary); }
-    .header p { font-size: 0.88rem; color: var(--muted); }
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.3rem;
+    }
 
-    .section-box {
-      background: var(--card);
+    .topbar small {
+      color: var(--muted);
+      display: block;
+      font-size: 0.85rem;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .grid-layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px 16px;
+      border-radius: var(--radius);
+      padding: 18px;
       margin-bottom: 16px;
     }
 
-    .section-box h2 {
-      font-size: 1.06rem;
-      color: var(--gold);
-      margin-bottom: 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      padding-bottom: 6px;
-    }
-
-    label { display: block; font-size: 0.84rem; color: var(--secondary); margin-bottom: 4px; font-weight: 600; }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 560px) {
-      .grid-2 { grid-template-columns: 1fr 1fr; }
-      .grid-3 { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .themes-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    @media (min-width: 600px) {
-      .themes-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .theme-option {
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
-      text-align: center;
-      cursor: pointer;
-      background: rgba(12, 5, 18, 0.55);
-      transition: 0.2s;
-    }
-
-    .theme-option.active {
-      border-color: var(--gold);
-      background: rgba(255, 209, 102, 0.14);
-      transform: translateY(-2px);
-    }
-
-    .theme-swatch { height: 22px; border-radius: 8px; margin-bottom: 6px; }
-    .theme-title { font-weight: 700; font-size: 0.88rem; color: #fff; }
-    .theme-sub { font-size: 0.72rem; color: var(--muted); }
-
-    .order-item, .draft-item {
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(12, 5, 18, 0.65);
-      border: 1px solid rgba(255, 179, 198, 0.15);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
     }
 
-    .order-controls { display: flex; gap: 6px; align-items: center; }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
 
-    .dyn-item {
-      background: rgba(12, 5, 18, 0.55);
-      border: 1px solid rgba(255, 179, 198, 0.15);
+    @media (max-width: 600px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="range"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel-2);
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    .check-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .check-line input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #e04376);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-success {
+      background: #1f8a5b;
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 9px;
+    }
+
+    .preset-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 12px;
+      text-align: right;
+      font-size: 0.85rem;
+    }
+
+    .preset-btn.active {
+      border-color: var(--accent);
+      background: rgba(255, 93, 143, 0.18);
+    }
+
+    .section-box, .tap-item, .draft-item, .track-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 10px;
     }
 
-    .dyn-top {
+    .section-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 8px;
-      font-size: 0.85rem;
-      color: var(--gold);
-      font-weight: 700;
     }
 
-    #result-box {
-      display: none;
-      background: rgba(24, 48, 34, 0.9);
-      border: 1.5px solid #4ade80;
-      border-radius: 20px;
-      padding: 20px 16px;
-      margin-top: 20px;
-    }
-
-    #result-box h3 { color: #86efac; margin-bottom: 8px; font-size: 1.1rem; }
-    .url-display {
-      width: 100%;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(134, 239, 172, 0.35);
-      color: #dcfce7;
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      word-break: break-all;
-      direction: ltr;
+    .hint-box {
+      background: rgba(255, 93, 143, 0.1);
+      border: 1px dashed rgba(255, 158, 187, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      color: var(--muted);
       margin-bottom: 12px;
-      max-height: 110px;
+    }
+
+    .link-out {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      word-break: break-all;
+      font-size: 0.82rem;
+      color: #ffd6e4;
+      margin: 10px 0;
+      max-height: 120px;
       overflow-y: auto;
     }
 
-    .toast {
+    .preview-frame-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .error-msg {
+      color: #fca5a5;
+      font-size: 0.85rem;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    .status-toast {
       position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #22c55e;
-      color: #052e16;
-      padding: 10px 22px;
-      border-radius: 50px;
+      bottom: 18px;
+      left: 18px;
+      background: #1b2e26;
+      color: #a7f3d0;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
       font-weight: 700;
-      font-size: 0.9rem;
+      z-index: 999;
       display: none;
-      z-index: 99999;
     }
   </style>
 </head>
 <body>
 
-  <div id="admin-lock">
+  <div class="lock-screen" id="lockScreen">
     <div class="lock-card">
-      <div style="font-size: 42px;">🎁</div>
-      <h1>استوديو إسلام الشامل</h1>
-      <p>أدخل كلمة السر الخاصة بيك لفتح لوحة الهدايا</p>
-      <input type="password" id="admin-pass" class="ltr-input" style="text-align:center;" placeholder="كلمة سر الأدمن" />
-      <button class="btn" onclick="unlockAdmin()">دخول الاستوديو ✨</button>
-      <div id="admin-err" style="color:#ff758f; font-size:0.85rem; margin-top:10px;"></div>
+      <h1>استوديو إسلام للهدايا</h1>
+      <p>أدخل كلمة مرور الأدمن للوصول إلى القوالب والتخصيص وتوليد الروابط</p>
+      <div class="field">
+        <input type="password" id="adminPassInput" placeholder="كلمة المرور" autocomplete="current-password" />
+      </div>
+      <button class="btn-primary" style="width: 100%;" id="unlockBtn">دخول الاستوديو</button>
+      <div class="error-msg" id="lockError"></div>
     </div>
   </div>
 
-  <div class="wrapper" id="admin-panel">
-    <div class="header">
-      <h1>🎁 استوديو إسلام لتصميم الهدايا وتغيير طرق عرضها</h1>
-      <p>قوالب لكل المناسبات • طرق عرض متعددة • مؤثرات بصرية • أغانٍ كاملة بلا حدود • حفظ مسودات</p>
-    </div>
-
-    <!-- 0. إدارة المسودات المحفوظة -->
-    <div class="section-box">
-      <h2>💾 المسودات المحفوظة على جهازك</h2>
-      <div class="grid-2" style="margin-bottom: 8px;">
-        <input type="text" id="draft-name" placeholder="اسم المسودة (مثال: هدية أمي - عيد الأم)" style="margin-bottom:0;" />
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="btn btn-gold btn-sm" style="flex:1;" onclick="saveDraft()">💾 حفظ مسودة</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="resetBlank()">📄 هدية جديدة</button>
-        </div>
+  <div class="app" id="studioApp">
+    <div class="topbar">
+      <div>
+        <h1>استوديو الهدايا التفاعلية — إسلام</h1>
+        <small>قوالب جاهزة لكل الاتجاهات • رسالة بزر فتح • تفاعل ضغط القلوب والجمل • روابط فورية</small>
       </div>
-      <div id="drafts-list"></div>
-    </div>
-
-    <!-- 1. القالب وطريقة العرض والألوان والمؤثرات -->
-    <div class="section-box">
-      <h2>1️⃣ قالب المناسبة وطريقة عرض الهدية</h2>
-      <div class="themes-grid" id="themes-list">
-        <div class="theme-option active" data-theme="love" onclick="selectOccasion('love', this)">
-          <div class="theme-swatch" style="background: linear-gradient(135deg, #ff4d7d, #2a0d2e);"></div>
-          <div class="theme-title">هدية حب ❤️</div>
-          <div class="theme-sub">رومانسي دافئ</div>
-        </div>
-        <div class="theme-option" data-theme="mother" onclick="selectOccasion('mother', this)">
-          <div class="theme-swatch" style="background: linear-gradient(135deg, #f472b6, #2d1224);"></div>
-          <div class="theme-title">هدية للأم 🌷</div>
-          <div class="theme-sub">حنون وراقي</div>
-        </div>
-        <div class="theme-option" data-theme="friend" onclick="selectOccasion('friend', this)">
-          <div class="theme-swatch" style="background: linear-gradient(135deg, #38bdf8, #0c192c);"></div>
-          <div class="theme-title">هدية لصديق/أخ 🤝</div>
-          <div class="theme-sub">جدعنة وأخوّة</div>
-        </div>
-        <div class="theme-option" data-theme="wife" onclick="selectOccasion('wife', this)">
-          <div class="theme-swatch" style="background: linear-gradient(135deg, #fbbf24, #261610);"></div>
-          <div class="theme-title">هدية للزوجة 💍</div>
-          <div class="theme-sub">ملكي فخم</div>
-        </div>
-        <div class="theme-option" data-theme="birthday" onclick="selectOccasion('birthday', this)">
-          <div class="theme-swatch" style="background: linear-gradient(135deg, #a855f7, #160b29);"></div>
-          <div class="theme-title">عيد ميلاد واحتفال 🎉</div>
-          <div class="theme-sub">بهجة وألوان</div>
-        </div>
-        <div class="theme-option" data-theme="gratitude" onclick="selectOccasion('gratitude', this)">
-          <div class="theme-swatch" style="background: linear-gradient(135deg, #34d399, #09211b);"></div>
-          <div class="theme-title">شكر وتقدير 🌟</div>
-          <div class="theme-sub">هادئ ومميز</div>
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <div>
-          <label>طريقة عرض الهدية (Layout)</label>
-          <select id="f-layout">
-            <option value="stack">بطاقات متجاوبة (افتراضي)</option>
-            <option value="slides">شرائح عرض متتابعة (Slideshow)</option>
-            <option value="bento">شبكة بانورامية عصرية (Bento Grid)</option>
-            <option value="timeline">خط زمني متسلسل (Timeline)</option>
-          </select>
-        </div>
-        <div>
-          <label>نوع الخط العربي</label>
-          <select id="f-font">
-            <option value="Cairo">Cairo (عصري واضح)</option>
-            <option value="Amiri">Amiri (كلاسيكي أدبي)</option>
-            <option value="Tajawal">Tajawal (ناعم أنيق)</option>
-          </select>
-        </div>
-        <div>
-          <label>استدارة الحواف</label>
-          <select id="f-radius">
-            <option value="24px">دائرية ناعمة</option>
-            <option value="12px">شبه حادة حديثة</option>
-            <option value="34px">شديدة الاستدارة</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="grid-3" style="margin-top: 6px;">
-        <div>
-          <label>اللون الأساسي</label>
-          <input type="color" id="f-primary" value="#ff4d7d" />
-        </div>
-        <div>
-          <label>لون الخلفية</label>
-          <input type="color" id="f-bg" value="#120618" />
-        </div>
-        <div>
-          <label>المؤثرات البصرية</label>
-          <select id="f-effect">
-            <option value="hearts">قلوب متطايرة ❤️</option>
-            <option value="stars">نجوم وبريق ✨</option>
-            <option value="petals">بتلات ورد وزهور 🌸</option>
-            <option value="confetti">احتفال وكونفيتي 🎊</option>
-            <option value="glow">هالة ضوئية وأضواء 💫</option>
-            <option value="none">بدون مؤثرات 🚫</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-top: 6px;">
-        <div>
-          <label>كثافة المؤثرات البصرية (<span id="density-val">36</span> عنصر)</label>
-          <input type="range" id="f-density" min="10" max="85" value="36" oninput="document.getElementById('density-val').textContent=this.value" />
-        </div>
-        <div>
-          <label>انفجار احتفالي عند فتح القفل؟</label>
-          <select id="f-burst">
-            <option value="yes">نعم — احتفال بصري عند الفتح 🎉</option>
-            <option value="no">لا — دخول هادئ</option>
-          </select>
-        </div>
+      <div class="top-actions">
+        <button class="btn-success" id="generateLinkBtn">توليد رابط الهدية</button>
+        <button class="btn-secondary" id="saveDraftBtn">حفظ مسودة</button>
+        <button class="btn-secondary" id="logoutBtn">خروج</button>
       </div>
     </div>
 
-    <!-- 2. البيانات الأساسية -->
-    <div class="section-box">
-      <h2>2️⃣ البيانات الأساسية والقفل والعداد</h2>
-      <div class="grid-2">
-        <div>
-          <label>اسم الشخص</label>
-          <input type="text" id="f-name" value="جنونتي" />
+    <div class="grid-layout">
+      <div>
+        <!-- القوالب الجاهزة -->
+        <div class="card">
+          <div class="card-title">
+            <span>1. مكتبة القوالب الجاهزة (بألوانها ونصوصها ومؤثراتها)</span>
+            <button class="btn-secondary btn-sm" id="applyPlaceholdersBtn">استبدال [الاسم] و[التاريخ]</button>
+          </div>
+          <div class="hint-box">
+            اختر أي قالب جاهز حسب المناسبة والعلاقة (بنت لصاحبتها، بنت لحبيبها، ولد لحبيبته، عيد ميلاد، أم، صحاب، امتنان، أو مفاجأة)، ثم عدّل أي كلمة أو أضف أو احذف أقسام كما تحب.
+          </div>
+          <div class="preset-pills" id="presetPills"></div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>اسم المستلم [الاسم]</label>
+              <input type="text" id="recipientName" placeholder="مثال: سلمى / عمر / ماما" />
+            </div>
+            <div class="field">
+              <label>اسم المرسل [المرسل]</label>
+              <input type="text" id="senderName" placeholder="مثال: إسلام / صحبتك / ..." />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>تاريخ أو ذكرى [التاريخ]</label>
+              <input type="text" id="occasionDate" placeholder="مثال: 11 ديسمبر / أول لقاء" />
+            </div>
+            <div class="field">
+              <label>المناسبة أو الاتجاه [المناسبة]</label>
+              <input type="text" id="occasionLabel" placeholder="مثال: عيد ميلاد / صحبة عمر / حب" />
+            </div>
+          </div>
         </div>
-        <div>
-          <label>اسم المرسل (أنت)</label>
-          <input type="text" id="f-sender" value="إسلام" />
+
+        <!-- العنوان والرسالة الكبيرة وزر الفتح -->
+        <div class="card">
+          <div class="card-title">2. العنوان والرسالة الكبيرة وزر فتح الرسالة</div>
+          <div class="field">
+            <label>عنوان الهدية الرئيسي</label>
+            <input type="text" id="giftTitle" />
+          </div>
+          <div class="field">
+            <label>جملة تمهيدية قصيرة</label>
+            <input type="text" id="giftSubtitle" />
+          </div>
+
+          <label class="check-line">
+            <input type="checkbox" id="hideBigLetterToggle" />
+            <span>إخفاء الرسالة الكبيرة وإظهارها بحركة ناعمة عند ضغط زر الفتح</span>
+          </label>
+
+          <div class="row-2">
+            <div class="field">
+              <label>نص زر فتح الرسالة</label>
+              <input type="text" id="openLetterBtnText" placeholder="افتح الرسالة الكبيرة" />
+            </div>
+            <div class="field">
+              <label>عنوان الرسالة عند الفتح</label>
+              <input type="text" id="bigLetterTitle" placeholder="رسالة من القلب" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>الرسالة الكبيرة (قابلة للتعديل بالكامل)</label>
+            <textarea id="bigLetterBody" style="min-height: 150px;"></textarea>
+          </div>
         </div>
-        <div>
-          <label>كلمة سر فتح الهدية</label>
-          <input type="text" id="f-pass" class="ltr-input" value="14/11/2010" />
+
+        <!-- تفاعل ضغط القلوب والجمل المتتالية -->
+        <div class="card">
+          <div class="card-title">
+            <span>3. تفاعل "ابعَت قلب / اضغط واطلع جملة"</span>
+            <button class="btn-secondary btn-sm" id="addTapPhraseBtn">+ إضافة جملة</button>
+          </div>
+
+          <label class="check-line">
+            <input type="checkbox" id="tapGameEnabled" />
+            <span>تفعيل زر القلب التفاعلي الذي يرسل قلباً ويُظهر جملة جديدة مع كل ضغطة</span>
+          </label>
+
+          <div class="row-2">
+            <div class="field">
+              <label>نص زر القلب / الضغط</label>
+              <input type="text" id="tapButtonLabel" placeholder="ابعَت قلب وشوف الجملة" />
+            </div>
+            <div class="field">
+              <label>ترتيب ظهور الجمل</label>
+              <select id="tapOrderMode">
+                <option value="sequential">بالترتيب خطوة بخطوة</option>
+                <option value="random">عشوائي مع كل ضغطة</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="tapPhrasesList"></div>
         </div>
-        <div>
-          <label>تاريخ بداية العداد</label>
-          <input type="date" id="f-date" class="ltr-input" value="2025-09-21" />
+
+        <!-- الأقسام الديناميكية -->
+        <div class="card">
+          <div class="card-title">
+            <span>4. الأقسام الديناميكية (بطاقات • صور • ملاحظات)</span>
+            <button class="btn-secondary btn-sm" id="addSectionBtn">+ إضافة قسم</button>
+          </div>
+          <div id="sectionsList"></div>
+        </div>
+
+        <!-- المظهر والتخطيط والمؤثرات والموسيقى -->
+        <div class="card">
+          <div class="card-title">5. التخطيط، الخطوط، المؤثرات البصرية، والموسيقى</div>
+          <div class="row-2">
+            <div class="field">
+              <label>تخطيط العرض</label>
+              <select id="layoutMode">
+                <option value="stack">Stack (بطاقات متراصة)</option>
+                <option value="slideshow">Slideshow (شرائح متتابعة)</option>
+                <option value="bento">Bento Grid (شبكة ذكريات)</option>
+                <option value="timeline">Timeline (خط زمني)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>الخط العربي</label>
+              <select id="fontFamily">
+                <option value="'Cairo', sans-serif">Cairo (عصري واضح)</option>
+                <option value="'Tajawal', sans-serif">Tajawal (ناعم مريح)</option>
+                <option value="'Amiri', serif">Amiri (أدبي كلاسيكي)</option>
+                <option value="'Aref Ruqaa', serif">Aref Ruqaa (رقعة للعناوين)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>نوع المؤثر البصري</label>
+              <select id="effectType">
+                <option value="hearts">قلوب (Hearts)</option>
+                <option value="stars">نجوم (Stars)</option>
+                <option value="petals">بتلات (Petals)</option>
+                <option value="confetti">قصاصات احتفالية (Confetti)</option>
+                <option value="glow">توهج وهالات (Glow)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>حركة الفتح والدخول</label>
+              <select id="entranceAnim">
+                <option value="burst">انفجار افتتاحي ناعم (Burst)</option>
+                <option value="fade-up">تصاعد هادئ (Fade Up)</option>
+                <option value="zoom-soft">تكبير لطيف (Soft Zoom)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>كثافة المؤثرات: <span id="densityVal">35</span></label>
+              <input type="range" id="effectDensity" min="0" max="80" value="35" />
+            </div>
+            <div class="field">
+              <label>استدارة الحواف (Border Radius): <span id="radiusVal">20</span>px</label>
+              <input type="range" id="borderRadius" min="6" max="36" value="20" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>لون الخلفية</label>
+              <input type="color" id="bgColor" value="#140d1d" />
+            </div>
+            <div class="field">
+              <label>لون البطاقات</label>
+              <input type="color" id="cardColor" value="#221730" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>اللون الأساسي (Accent)</label>
+              <input type="color" id="accentColor" value="#ff5d8f" />
+            </div>
+            <div class="field">
+              <label>لون النص</label>
+              <input type="color" id="textColor" value="#fff7fa" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="section-head">
+              <label style="margin: 0;">قائمة تشغيل موسيقية مستمرة (روابط صوت MP3/Audio)</label>
+              <button class="btn-secondary btn-sm" id="addTrackBtn">+ إضافة مقطع صوتي</button>
+            </div>
+            <div id="playlistList"></div>
+          </div>
         </div>
       </div>
-      <label>الشارة / العنوان الصغير أعلى الهدية</label>
-      <input type="text" id="f-badge" value="بحبك أوي 🤍" />
-      <label>جملة الترحيب الرئيسية</label>
-      <input type="text" id="f-subtitle" value="رسالة من القلب ليكي إنتي وبس" />
-    </div>
 
-    <!-- 3. الأغاني / المقاطع الصوتية الكاملة بلا حدود -->
-    <div class="section-box">
-      <h2>3️⃣ الأغاني والمقاطع الصوتية (تشتغل كاملة بلا حدود)</h2>
-      <div id="tracks-container"></div>
-      <button type="button" class="btn btn-add btn-sm" onclick="addTrack()">+ إضافة أغنية / مقطع صوتي جديد</button>
-    </div>
+      <!-- العمود الجانبي: الرابط والمراجعة والمسودات -->
+      <div>
+        <div class="card">
+          <div class="card-title">رابط الهدية الفوري (gift.html#...)</div>
+          <p style="margin: 0 0 8px; color: var(--muted); font-size: 0.86rem;">
+            انسخ الرابط وابعَته لأي شخص مباشرة بدون الحاجة لرفع ملف جديد لكل هدية.
+          </p>
+          <div class="link-out" id="generatedLinkBox">اضغط على "توليد رابط الهدية" لتجهيز الرابط هنا.</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-primary btn-sm" id="copyLinkBtn">نسخ الرابط</button>
+            <a id="openGiftAnchor" href="#" target="_blank" style="text-decoration: none;">
+              <button type="button" class="btn-secondary btn-sm">فتح الهدية في تبويب جديد</button>
+            </a>
+          </div>
+        </div>
 
-    <!-- 4. ترتيب أقسام الهدية -->
-    <div class="section-box">
-      <h2>4️⃣ ترتيب أقسام الهدية</h2>
-      <div id="order-container"></div>
-    </div>
+        <div class="card">
+          <div class="card-title">ملخص سريع للهدية الحالية</div>
+          <div class="preview-frame-box" id="quickSummaryBox"></div>
+        </div>
 
-    <!-- 5. الرسالة الكبيرة + فقرات إضافية -->
-    <div class="section-box">
-      <h2>5️⃣ الرسالة الكبيرة + فقرات إضافية</h2>
-      <label>الرسالة التفاعلية الأساسية</label>
-      <textarea id="f-letter" rows="5" placeholder="اكتب رسالتك هنا..."></textarea>
-
-      <label style="margin-top: 8px;">فقرات إضافية (بلا حدود)</label>
-      <div id="notes-container"></div>
-      <button type="button" class="btn btn-add btn-sm" onclick="addNote()">+ إضافة فقرة جديدة</button>
-    </div>
-
-    <!-- 6. الكروت التفاعلية -->
-    <div class="section-box">
-      <h2>6️⃣ الكروت التفاعلية (بلا حدود)</h2>
-      <div id="cards-container"></div>
-      <button type="button" class="btn btn-add btn-sm" onclick="addCard()">+ إضافة كارت جديد</button>
-    </div>
-
-    <!-- 7. معرض الصور -->
-    <div class="section-box">
-      <h2>7️⃣ معرض الصور (بلا حدود)</h2>
-      <div id="photos-container"></div>
-      <button type="button" class="btn btn-add btn-sm" onclick="addPhoto()">+ إضافة صورة جديدة</button>
-    </div>
-
-    <button class="btn" onclick="generateGift()">🚀 إنشاء رابط الهدية الجاهز</button>
-
-    <div id="result-box">
-      <h3>✅ رابط الهدية جاهز للإرسال!</h3>
-      <div class="url-display" id="generated-url"></div>
-      <button class="btn" onclick="copyGiftUrl()">📋 نسخ الرابط</button>
-      <button class="btn btn-secondary" style="margin-top: 8px;" onclick="previewGift()">👁️ معاينة الهدية</button>
+        <div class="card">
+          <div class="card-title">
+            <span>المسودات المحفوظة على هذا المتصفح</span>
+            <span id="draftsCountBadge" style="font-size: 0.8rem; color: var(--muted);">0</span>
+          </div>
+          <div id="draftsList"></div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="toast" id="toast">تم التنفيذ بنجاح! ✅</div>
+  <div class="status-toast" id="statusToast"></div>
 
   <script>
-    const ADMIN_PASSWORD = "eslam2026";
+    const ADMIN_PASS = "eslam2026";
     const DRAFTS_KEY = "eslam_gift_drafts_v1";
 
-    function showToast(msg = "تم التنفيذ بنجاح! ✅") {
-      const t = document.getElementById("toast");
+    const PRESETS = [
+      {
+        id: "bestie_girls",
+        name: "بنت لصاحبتها / أختها",
+        recipientName: "حبيبتي / صاحبتي",
+        senderName: "صحبتك اللي بتحبك",
+        occasionDate: "من أحلى الأيام",
+        occasionLabel: "صحبة عمر",
+        title: "إلى أغلى صاحبة في الدنيا [الاسم]",
+        subtitle: "مساحة صغيرة فيها ضحكنا وذكرياتنا وكلام طالع من القلب.",
+        hideBigLetter: true,
+        openLetterBtnText: "افتحي رسالتي ليكي يا [الاسم]",
+        bigLetterTitle: "كلمة من القلب لصحبتي [الاسم]",
+        bigLetterBody: "يا [الاسم]، يمكن مفيش كلام يقدر يوصف قد إيه وجودك بيفرق في أيامي. من وقت [التاريخ] وإحنا بنشارك ضحك، فضفضة، ومواقف بتثبت إن الصحبة الحقيقية رزق مش بيتكرر. مهما كبرنا أو اتغيرت الظروف، هتفضلي دايماً أقرب حد فاهم قلبي ومهوّن عليّا في [المناسبة]. ربنا يخليكي ليا ويفرح قلبك دايماً.",
+        tapEnabled: true,
+        tapLabel: "ابعَتي قلب وشوفي الجملة",
+        tapOrder: "sequential",
+        tapPhrases: [
+          "الضغطة الأولى: أحلى ضحكة دايماً بتكون معاكي يا [الاسم].",
+          "الضغطة التانية: الصحبة اللي زيك نعمة كبيرة في [المناسبة].",
+          "الضغطة التالتة: ذكريات [التاريخ] لسه مخلية الابتسامة منورة.",
+          "الضغطة الرابعة: ربنا يديم وجودك ويحفظك ليا دايماً."
+        ],
+        layout: "stack",
+        font: "'Cairo', sans-serif",
+        effect: "hearts",
+        entrance: "burst",
+        density: 38,
+        radius: 22,
+        bgColor: "#1b1024",
+        cardColor: "#2b1938",
+        accentColor: "#ff6b9d",
+        textColor: "#fff5f9",
+        sections: [
+          { title: "أول ذكرى حلوة", note: "من [التاريخ] وبدأت حكايتنا الجميلة في [المناسبة].", image: "" },
+          { title: "أكتر حاجة بتميزنا", note: "إننا بنفهم بعض من غير كلام كتير.", image: "" }
+        ],
+        playlist: []
+      },
+      {
+        id: "girl_to_partner",
+        name: "بنت لحبيبها / شريكها",
+        recipientName: "حبيبي",
+        senderName: "اللي بتحبك",
+        occasionDate: "[التاريخ]",
+        occasionLabel: "حب واهتمام",
+        title: "إليك يا [الاسم].. أمان قلبي",
+        subtitle: "هدية بسيطة فيها كل الكلام الحلو اللي بحب أقولهولك.",
+        hideBigLetter: true,
+        openLetterBtnText: "افتح الرسالة يا [الاسم]",
+        bigLetterTitle: "رسالة خاصة ليك يا [الاسم]",
+        bigLetterBody: "يا [الاسم]، وجودك في حياتي أمان وراحة بال مش بلاقيهم في أي مكان تاني. من [التاريخ] وكل يوم بيمر بيزود مكانتك جوايا من غير أي تكلف. شكراً على اهتمامك، وعلى صوتك، وعلى إنك بتخليني أحس إن الدنيا أهون وأجمل. بتمنالك دايماً راحة البال والتوفيق في كل خطوة وأيام حلوة نعيشها سوا.",
+        tapEnabled: true,
+        tapLabel: "اضغط وابعَت قلب",
+        tapOrder: "sequential",
+        tapPhrases: [
+          "الضغطة الأولى: وجودك جنبي بيطمن قلبي يا [الاسم].",
+          "الضغطة التانية: من [التاريخ] وأنت أكتر حد مميز في يومي.",
+          "الضغطة التالتة: تفاصيل صغيرة معاك بتعمل فرحة كبيرة.",
+          "الضغطة الرابعة: ربنا يحفظك ويخليك ليا دايماً."
+        ],
+        layout: "slideshow",
+        font: "'Tajawal', sans-serif",
+        effect: "glow",
+        entrance: "fade-up",
+        density: 30,
+        radius: 24,
+        bgColor: "#111625",
+        cardColor: "#1b2338",
+        accentColor: "#f472b6",
+        textColor: "#f8fafc",
+        sections: [
+          { title: "أمان وطمأنينة", note: "كلمة منك في وقت الزحمة بتغير اليوم كله.", image: "" },
+          { title: "لحظات لا تُنسى", note: "كل ذكرى جمعتنا في [المناسبة] ليها مكان خاص.", image: "" }
+        ],
+        playlist: []
+      },
+      {
+        id: "boy_to_partner",
+        name: "ولد لحبيبته / شريكته",
+        recipientName: "حبيبتي",
+        senderName: "اللي بيحبك",
+        occasionDate: "[التاريخ]",
+        occasionLabel: "حب وامتنان",
+        title: "إلى [الاسم].. ضحكة اليوم وحكايته",
+        subtitle: "صفحة معمولة مخصوص عشان تفكرك قد إيه إنتِ غالية.",
+        hideBigLetter: true,
+        openLetterBtnText: "افتحي الرسالة يا [الاسم]",
+        bigLetterTitle: "رسالة من القلب لـ [الاسم]",
+        bigLetterBody: "يا [الاسم]، في ناس لما بتدخل حياتنا بتغير شكل الأيام كلها من غير ما تحاول. من [التاريخ] وإنتِ بتضيفي رقة وفرحة واهتمام بيخلوا كل حاجة أحلى. حبيت أعملك المساحة دي في [المناسبة] عشان أقولك إن وجودك مهم، وإن ضحكتك وتفاصيلك بيفرحوني بجد. ربنا يسعدك ويكتبلك كل الخير.",
+        tapEnabled: true,
+        tapLabel: "ابعَتي قلب وشوفي الكلمة",
+        tapOrder: "sequential",
+        tapPhrases: [
+          "الضغطة الأولى: ضحكتك بتفرق في اليوم كله يا [الاسم].",
+          "الضغطة التانية: من [التاريخ] ومكانك محفوظ ومميز.",
+          "الضغطة التالتة: في [المناسبة].. وجودك أحلى هدية."
+        ],
+        layout: "bento",
+        font: "'Cairo', sans-serif",
+        effect: "petals",
+        entrance: "burst",
+        density: 36,
+        radius: 22,
+        bgColor: "#1d1018",
+        cardColor: "#2e1926",
+        accentColor: "#fb7185",
+        textColor: "#fff1f2",
+        sections: [
+          { title: "تفصيلة حلوة", note: "كل يوم معاك فيه حكاية جديدة تستاهل تتكتب.", image: "" },
+          { title: "دعوة من القلب", note: "ربنا يرزقك راحة البال والفرح دايماً يا [الاسم].", image: "" }
+        ],
+        playlist: []
+      },
+      {
+        id: "birthday_vibe",
+        name: "عيد ميلاد (مبهج ومميز)",
+        recipientName: "صاحب اليوم",
+        senderName: "من القلب",
+        occasionDate: "[التاريخ]",
+        occasionLabel: "عيد ميلاد سعيد",
+        title: "كل سنة وإنت أجمل يا [الاسم] 🎉",
+        subtitle: "يوم مميز لشخص مميز.. سنة جديدة مليانة فرح وأخبار حلوة.",
+        hideBigLetter: true,
+        openLetterBtnText: "افتح رسالة التهنئة لـ [الاسم]",
+        bigLetterTitle: "تهنئة من القلب في يومك يا [الاسم]",
+        bigLetterBody: "النهارده مش يوم عادي يا [الاسم]، ده يوم جه فيه شخص غالي على قلبي وملأ المكان بهجة. في [المناسبة] حبيت أجمعلك كلام حلو من القلب؛ شكراً على كل لحظة جميلة، وعلى وجودك اللي بيسعد اللي حواليك. بتمنالك سنة جديدة مليانة نجاحات، وراحة بال، وأمنيات تتحقق واحدة ورا التانية.",
+        tapEnabled: true,
+        tapLabel: "اضغط وابعَت قلب للمعايدة",
+        tapOrder: "random",
+        tapPhrases: [
+          "سنة جديدة سعيدة يا [الاسم] ويا رب تكون أحلى سنة!",
+          "كل أمنية حلوة في طريقك بإذن الله في [المناسبة].",
+          "ربنا يفرح قلبك ويكتبلك الخير في كل خطوة.",
+          "وجودك في [التاريخ] وما بعده دايماً سبب للفرح."
+        ],
+        layout: "stack",
+        font: "'Cairo', sans-serif",
+        effect: "confetti",
+        entrance: "burst",
+        density: 45,
+        radius: 20,
+        bgColor: "#161126",
+        cardColor: "#241b3d",
+        accentColor: "#fbbf24",
+        textColor: "#fefce8",
+        sections: [
+          { title: "أمنية السنة الجديدة", note: "راحة بال، خطوات ثابتة، وأيام تضحكلك من قلبك.", image: "" },
+          { title: "ذكرى مميزة", note: "من [التاريخ] والذكريات الحلوة بتكبر معانا.", image: "" }
+        ],
+        playlist: []
+      },
+      {
+        id: "mother_love",
+        name: "للأم / العائلة (حنية وتقدير)",
+        recipientName: "ماما / ست الحبايب",
+        senderName: "أولادك",
+        occasionDate: "[التاريخ]",
+        occasionLabel: "بر وامتنان",
+        title: "ربنا يخليكِ لينا يا [الاسم]",
+        subtitle: "كلمة شكر ودعوة من القلب لكل تعب وحنية.",
+        hideBigLetter: true,
+        openLetterBtnText: "افتحي الرسالة يا [الاسم]",
+        bigLetterTitle: "إلى أغلى إنسانة.. [الاسم]",
+        bigLetterBody: "يا [الاسم]، مهما كبرنا وراحت السنين بنفضل محتاجين حضنك ودعوتك اللي بتفتح الأبواب المقفولة. شكراً على كل تعب فات، وعلى كل سهر واهتمام ووقفة في ضهرنا من غير مقابل. في [المناسبة] بندعيلك من كل قلبنا إن ربنا يديكِ الصحة والعافية وراحة البال ويجعل كل خطوة في ميزان حسناتك.",
+        tapEnabled: true,
+        tapLabel: "ابعَتي قلب ودعوة لـ [الاسم]",
+        tapOrder: "sequential",
+        tapPhrases: [
+          "الضغطة الأولى: ربنا يديكِ الصحة والعافية وطول العمر يا [الاسم].",
+          "الضغطة التانية: دعواتك هي سر البركة والستر في حياتنا.",
+          "الضغطة التالتة: من [التاريخ] وكل يوم وحبنا ليكِ بيزيد."
+        ],
+        layout: "timeline",
+        font: "'Amiri', serif",
+        effect: "stars",
+        entrance: "fade-up",
+        density: 28,
+        radius: 18,
+        bgColor: "#121c1a",
+        cardColor: "#1c2c28",
+        accentColor: "#f59e0b",
+        textColor: "#f0fdf4",
+        sections: [
+          { title: "بركة البيت", note: "وجودك في البيت بيملأه سكينة ورحمة.", image: "" },
+          { title: "دعوة مستمرة", note: "اللهم اجعلها من السعداء في الدنيا والآخرة.", image: "" }
+        ],
+        playlist: []
+      },
+      {
+        id: "gratitude_friends",
+        name: "شكر وامتنان / أصدقاء",
+        recipientName: "[الاسم]",
+        senderName: "[المرسل]",
+        occasionDate: "[التاريخ]",
+        occasionLabel: "شكر وتقدير",
+        title: "شكراً من القلب يا [الاسم]",
+        subtitle: "رسالة تقدير لشخص فرق وجوده في وقت مهم.",
+        hideBigLetter: true,
+        openLetterBtnText: "اقرأ رسالة الشكر",
+        bigLetterTitle: "امتنان حقيقي لـ [الاسم]",
+        bigLetterBody: "يا [الاسم]، في ناس بتمر في حياتنا وتسيب أثر نضيف وواضح من غير ضوضاء. حبيت أعملك الهدية دي في [المناسبة] عشان أقولك شكراً على وقفتك، وعلى كلامك الطيب، وعلى إنك كنت موجود في الوقت الصح. ربنا يجازيك خير ويسعدك زي ما بتسعد غيرك.",
+        tapEnabled: true,
+        tapLabel: "اضغط وابعَت قلب تقدير",
+        tapOrder: "sequential",
+        tapPhrases: [
+          "الضغطة الأولى: شكراً على وجودك وجدعنتك يا [الاسم].",
+          "الضغطة التانية: مواقف [التاريخ] مش بتتنسي أبداً.",
+          "الضغطة التالتة: ربنا يبارك فيك ويكرمك دايماً."
+        ],
+        layout: "bento",
+        font: "'Cairo', sans-serif",
+        effect: "glow",
+        entrance: "zoom-soft",
+        density: 25,
+        radius: 20,
+        bgColor: "#101820",
+        cardColor: "#192633",
+        accentColor: "#38bdf8",
+        textColor: "#f0f9ff",
+        sections: [
+          { title: "وقفة تقدير", note: "الكلمة الطيبة والموقف الصادق بيفضلوا عايشين.", image: "" }
+        ],
+        playlist: []
+      }
+    ];
+
+    let state = {
+      presetId: PRESETS[0].id,
+      recipientName: PRESETS[0].recipientName,
+      senderName: PRESETS[0].senderName,
+      occasionDate: PRESETS[0].occasionDate,
+      occasionLabel: PRESETS[0].occasionLabel,
+      title: PRESETS[0].title,
+      subtitle: PRESETS[0].subtitle,
+      hideBigLetter: true,
+      openLetterBtnText: PRESETS[0].openLetterBtnText,
+      bigLetterTitle: PRESETS[0].bigLetterTitle,
+      bigLetterBody: PRESETS[0].bigLetterBody,
+      tapEnabled: true,
+      tapLabel: PRESETS[0].tapLabel,
+      tapOrder: "sequential",
+      tapPhrases: [...PRESETS[0].tapPhrases],
+      layout: PRESETS[0].layout,
+      font: PRESETS[0].font,
+      effect: PRESETS[0].effect,
+      entrance: PRESETS[0].entrance,
+      density: PRESETS[0].density,
+      radius: PRESETS[0].radius,
+      bgColor: PRESETS[0].bgColor,
+      cardColor: PRESETS[0].cardColor,
+      accentColor: PRESETS[0].accentColor,
+      textColor: PRESETS[0].textColor,
+      sections: PRESETS[0].sections.map(s => ({ ...s })),
+      playlist: []
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $("statusToast");
       t.textContent = msg;
       t.style.display = "block";
-      setTimeout(() => t.style.display = "none", 2200);
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => { t.style.display = "none"; }, 2400);
     }
 
-    if (sessionStorage.getItem("eslam_studio_ok") === "1") {
-      document.getElementById("admin-lock").style.display = "none";
-      document.getElementById("admin-panel").style.display = "block";
+    function replaceTokensInText(str) {
+      return String(str || "")
+        .replaceAll("[الاسم]", state.recipientName || "حبيبي")
+        .replaceAll("[المرسل]", state.senderName || "من القلب")
+        .replaceAll("[التاريخ]", state.occasionDate || "اليوم")
+        .replaceAll("[المناسبة]", state.occasionLabel || "مناسبة خاصة");
     }
 
-    document.getElementById("admin-pass").addEventListener("keypress", e => {
-      if (e.key === "Enter") unlockAdmin();
-    });
+    function syncInputsFromState() {
+      $("recipientName").value = state.recipientName;
+      $("senderName").value = state.senderName;
+      $("occasionDate").value = state.occasionDate;
+      $("occasionLabel").value = state.occasionLabel;
+      $("giftTitle").value = state.title;
+      $("giftSubtitle").value = state.subtitle;
+      $("hideBigLetterToggle").checked = !!state.hideBigLetter;
+      $("openLetterBtnText").value = state.openLetterBtnText;
+      $("bigLetterTitle").value = state.bigLetterTitle;
+      $("bigLetterBody").value = state.bigLetterBody;
+      $("tapGameEnabled").checked = !!state.tapEnabled;
+      $("tapButtonLabel").value = state.tapLabel;
+      $("tapOrderMode").value = state.tapOrder;
+      $("layoutMode").value = state.layout;
+      $("fontFamily").value = state.font;
+      $("effectType").value = state.effect;
+      $("entranceAnim").value = state.entrance;
+      $("effectDensity").value = state.density;
+      $("densityVal").textContent = state.density;
+      $("borderRadius").value = state.radius;
+      $("radiusVal").textContent = state.radius;
+      $("bgColor").value = state.bgColor;
+      $("cardColor").value = state.cardColor;
+      $("accentColor").value = state.accentColor;
+      $("textColor").value = state.textColor;
 
-    function unlockAdmin() {
-      if (document.getElementById("admin-pass").value.trim() === ADMIN_PASSWORD) {
-        sessionStorage.setItem("eslam_studio_ok", "1");
-        document.getElementById("admin-lock").style.display = "none";
-        document.getElementById("admin-panel").style.display = "block";
-        renderDrafts();
-      } else {
-        document.getElementById("admin-err").textContent = "كلمة السر غير صحيحة!";
-      }
+      renderPresetPills();
+      renderTapPhrases();
+      renderSections();
+      renderPlaylist();
+      renderSummary();
     }
 
-    let selectedOccasion = "love";
-    const occasionPresets = {
-      love:      { primary: "#ff4d7d", bg: "#120618", effect: "hearts",   badge: "بحبك أوي 🤍",        sub: "رسالة من القلب ليكي إنتي وبس" },
-      mother:    { primary: "#f472b6", bg: "#1e0c18", effect: "petals",   badge: "ست الحبايب ونور البيت 🌷", sub: "ربنا يخليكي ليا ويديمك تاج فوق راسي" },
-      friend:    { primary: "#38bdf8", bg: "#091321", effect: "stars",    badge: "صحبة عمر وجدعنة 🤝",   sub: "لأخويا وصاحبي اللي في ضهري دايماً" },
-      wife:      { primary: "#fbbf24", bg: "#1c120c", effect: "glow",     badge: "شريكة العمر والروح 💍",  sub: "إلى أغلى إنسانة منوّرة حياتي كلها" },
-      birthday:  { primary: "#a855f7", bg: "#120824", effect: "confetti", badge: "كل سنة وإنت طيب/ة 🎉", sub: "يوم مميز وسنة جديدة مليانة فرح ونجاح" },
-      gratitude: { primary: "#34d399", bg: "#071a15", effect: "stars",    badge: "كلمة شكر من القلب 🌟", sub: "تقدير وامتنان لكل حاجة حلوة عملتها" }
-    };
-
-    function selectOccasion(key, el) {
-      selectedOccasion = key;
-      document.querySelectorAll(".theme-option").forEach(x => x.classList.remove("active"));
-      if (el) el.classList.add("active");
-      const p = occasionPresets[key];
-      if (p) {
-        document.getElementById("f-primary").value = p.primary;
-        document.getElementById("f-bg").value = p.bg;
-        document.getElementById("f-effect").value = p.effect;
-        document.getElementById("f-badge").value = p.badge;
-        document.getElementById("f-subtitle").value = p.sub;
-      }
+    function readStateFromInputs() {
+      state.recipientName = $("recipientName").value;
+      state.senderName = $("senderName").value;
+      state.occasionDate = $("occasionDate").value;
+      state.occasionLabel = $("occasionLabel").value;
+      state.title = $("giftTitle").value;
+      state.subtitle = $("giftSubtitle").value;
+      state.hideBigLetter = $("hideBigLetterToggle").checked;
+      state.openLetterBtnText = $("openLetterBtnText").value;
+      state.bigLetterTitle = $("bigLetterTitle").value;
+      state.bigLetterBody = $("bigLetterBody").value;
+      state.tapEnabled = $("tapGameEnabled").checked;
+      state.tapLabel = $("tapButtonLabel").value;
+      state.tapOrder = $("tapOrderMode").value;
+      state.layout = $("layoutMode").value;
+      state.font = $("fontFamily").value;
+      state.effect = $("effectType").value;
+      state.entrance = $("entranceAnim").value;
+      state.density = Number($("effectDensity").value);
+      state.radius = Number($("borderRadius").value);
+      state.bgColor = $("bgColor").value;
+      state.cardColor = $("cardColor").value;
+      state.accentColor = $("accentColor").value;
+      state.textColor = $("textColor").value;
+      $("densityVal").textContent = state.density;
+      $("radiusVal").textContent = state.radius;
+      renderSummary();
     }
 
-    let sectionOrder = ["counter", "letter", "cards", "notes", "gallery"];
-    const sectionNames = {
-      counter: "⏳ العداد الزمني",
-      letter: "💌 الرسالة الكبيرة",
-      cards: "🃏 الكروت اللي بتتقلب",
-      notes: "📝 الفقرات الإضافية",
-      gallery: "📸 معرض الصور"
-    };
-
-    function renderOrder() {
-      const box = document.getElementById("order-container");
-      box.innerHTML = "";
-      sectionOrder.forEach((key, idx) => {
-        box.innerHTML += `
-          <div class="order-item">
-            <span>${idx + 1}. ${sectionNames[key]}</span>
-            <div class="order-controls">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="moveSec(${idx}, -1)">⬆️</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="moveSec(${idx}, 1)">⬇️</button>
-            </div>
-          </div>`;
-      });
-    }
-
-    function moveSec(idx, dir) {
-      const target = idx + dir;
-      if (target < 0 || target >= sectionOrder.length) return;
-      [sectionOrder[idx], sectionOrder[target]] = [sectionOrder[target], sectionOrder[idx]];
-      renderOrder();
-    }
-
-    function addTrack(title = "", url = "") {
-      const wrap = document.getElementById("tracks-container");
-      const div = document.createElement("div");
-      div.className = "dyn-item track-row";
-      div.innerHTML = `
-        <div class="dyn-top">
-          <span>أغنية / مقطع صوتي</span>
-          <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.dyn-item').remove()">حذف</button>
-        </div>
-        <input type="text" class="tr-t" placeholder="اسم الأغنية أو المقطع" value="${title.replace(/"/g, '&quot;')}" />
-        <input type="url" class="tr-u ltr-input" placeholder="https://files.catbox.moe/...mp3" value="${url.replace(/"/g, '&quot;')}" />
-      `;
-      wrap.appendChild(div);
-    }
-
-    function addCard(front = "", back = "") {
-      const wrap = document.getElementById("cards-container");
-      const div = document.createElement("div");
-      div.className = "dyn-item card-row";
-      div.innerHTML = `
-        <div class="dyn-top">
-          <span>كارت تفاعلي</span>
-          <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.dyn-item').remove()">حذف</button>
-        </div>
-        <input type="text" class="c-f" placeholder="عنوان الوجه الأمامي" value="${front.replace(/"/g, '&quot;')}" />
-        <textarea class="c-b" rows="2" placeholder="الكلام اللي يظهر لما يقلب الكارت">${back}</textarea>
-      `;
-      wrap.appendChild(div);
-    }
-
-    function addPhoto(url = "", cap = "") {
-      const wrap = document.getElementById("photos-container");
-      const div = document.createElement("div");
-      div.className = "dyn-item photo-row";
-      div.innerHTML = `
-        <div class="dyn-top">
-          <span>صورة ذكرى</span>
-          <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.dyn-item').remove()">حذف</button>
-        </div>
-        <input type="url" class="p-u ltr-input" placeholder="https://files.catbox.moe/..." value="${url.replace(/"/g, '&quot;')}" />
-        <input type="text" class="p-t" placeholder="تعليق تحت الصورة" value="${cap.replace(/"/g, '&quot;')}" />
-      `;
-      wrap.appendChild(div);
-    }
-
-    function addNote(title = "", body = "") {
-      const wrap = document.getElementById("notes-container");
-      const div = document.createElement("div");
-      div.className = "dyn-item note-row";
-      div.innerHTML = `
-        <div class="dyn-top">
-          <span>فقرة إضافية</span>
-          <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.dyn-item').remove()">حذف</button>
-        </div>
-        <input type="text" class="n-t" placeholder="عنوان الفقرة (اختياري)" value="${title.replace(/"/g, '&quot;')}" />
-        <textarea class="n-b" rows="3" placeholder="اكتب محتوى الفقرة...">${body}</textarea>
-      `;
-      wrap.appendChild(div);
-    }
-
-    function collectPayload() {
-      const tracks = Array.from(document.querySelectorAll(".track-row")).map((row, i) => ({
-        t: row.querySelector(".tr-t").value.trim() || `مقطع صوتي ${i + 1}`,
-        u: row.querySelector(".tr-u").value.trim()
-      })).filter(x => x.u);
-
-      const cards = Array.from(document.querySelectorAll(".card-row")).map(row => ({
-        f: row.querySelector(".c-f").value.trim(),
-        b: row.querySelector(".c-b").value.trim()
-      })).filter(x => x.f || x.b);
-
-      const photos = Array.from(document.querySelectorAll(".photo-row")).map(row => ({
-        u: row.querySelector(".p-u").value.trim(),
-        t: row.querySelector(".p-t").value.trim()
-      })).filter(x => x.u);
-
-      const notes = Array.from(document.querySelectorAll(".note-row")).map(row => ({
-        t: row.querySelector(".n-t").value.trim(),
-        b: row.querySelector(".n-b").value.trim()
-      })).filter(x => x.t || x.b);
-
-      return {
-        oc: selectedOccasion,
-        ly: document.getElementById("f-layout").value,
-        fn: document.getElementById("f-font").value,
-        rd: document.getElementById("f-radius").value,
-        pr: document.getElementById("f-primary").value,
-        bg: document.getElementById("f-bg").value,
-        ef: document.getElementById("f-effect").value,
-        dn: parseInt(document.getElementById("f-density").value, 10) || 36,
-        br: document.getElementById("f-burst").value,
-        n: document.getElementById("f-name").value.trim() || "حبيبي",
-        s: document.getElementById("f-sender").value.trim() || "إسلام",
-        p: document.getElementById("f-pass").value.trim() || "1234",
-        d: document.getElementById("f-date").value || "2025-09-21",
-        b: document.getElementById("f-badge").value.trim(),
-        sb: document.getElementById("f-subtitle").value.trim(),
-        l: document.getElementById("f-letter").value.trim(),
-        tr: tracks,
-        ord: [...sectionOrder],
-        c: cards,
-        g: photos,
-        nt: notes
+    function applyPreset(presetId) {
+      const p = PRESETS.find(item => item.id === presetId);
+      if (!p) return;
+      state = {
+        presetId: p.id,
+        recipientName: p.recipientName,
+        senderName: p.senderName,
+        occasionDate: p.occasionDate,
+        occasionLabel: p.occasionLabel,
+        title: p.title,
+        subtitle: p.subtitle,
+        hideBigLetter: p.hideBigLetter,
+        openLetterBtnText: p.openLetterBtnText,
+        bigLetterTitle: p.bigLetterTitle,
+        bigLetterBody: p.bigLetterBody,
+        tapEnabled: p.tapEnabled,
+        tapLabel: p.tapLabel,
+        tapOrder: p.tapOrder,
+        tapPhrases: [...p.tapPhrases],
+        layout: p.layout,
+        font: p.font,
+        effect: p.effect,
+        entrance: p.entrance,
+        density: p.density,
+        radius: p.radius,
+        bgColor: p.bgColor,
+        cardColor: p.cardColor,
+        accentColor: p.accentColor,
+        textColor: p.textColor,
+        sections: p.sections.map(s => ({ ...s })),
+        playlist: p.playlist.map(t => ({ ...t }))
       };
+      syncInputsFromState();
+      showToast("تم تحميل قالب: " + p.name);
     }
 
-    function applyPayloadToForm(data) {
-      selectedOccasion = data.oc || "love";
-      document.querySelectorAll(".theme-option").forEach(el => {
-        el.classList.toggle("active", el.dataset.theme === selectedOccasion);
-      });
-      document.getElementById("f-layout").value = data.ly || "stack";
-      document.getElementById("f-font").value = data.fn || "Cairo";
-      document.getElementById("f-radius").value = data.rd || "24px";
-      document.getElementById("f-primary").value = data.pr || "#ff4d7d";
-      document.getElementById("f-bg").value = data.bg || "#120618";
-      document.getElementById("f-effect").value = data.ef || "hearts";
-      document.getElementById("f-density").value = data.dn || 36;
-      document.getElementById("density-val").textContent = data.dn || 36;
-      document.getElementById("f-burst").value = data.br || "yes";
-      document.getElementById("f-name").value = data.n || "";
-      document.getElementById("f-sender").value = data.s || "إسلام";
-      document.getElementById("f-pass").value = data.p || "";
-      document.getElementById("f-date").value = data.d || "2025-09-21";
-      document.getElementById("f-badge").value = data.b || "";
-      document.getElementById("f-subtitle").value = data.sb || "";
-      document.getElementById("f-letter").value = data.l || "";
+    function applyPlaceholdersNow() {
+      readStateFromInputs();
+      state.title = replaceTokensInText(state.title);
+      state.subtitle = replaceTokensInText(state.subtitle);
+      state.openLetterBtnText = replaceTokensInText(state.openLetterBtnText);
+      state.bigLetterTitle = replaceTokensInText(state.bigLetterTitle);
+      state.bigLetterBody = replaceTokensInText(state.bigLetterBody);
+      state.tapLabel = replaceTokensInText(state.tapLabel);
+      state.tapPhrases = state.tapPhrases.map(replaceTokensInText);
+      state.sections = state.sections.map(s => ({
+        title: replaceTokensInText(s.title),
+        note: replaceTokensInText(s.note),
+        image: s.image
+      }));
+      syncInputsFromState();
+      showToast("تم استبدال الأسماء والتواريخ والمناسبات في النصوص");
+    }
 
-      if (Array.isArray(data.ord) && data.ord.length) {
-        sectionOrder = [...data.ord];
+    function renderPresetPills() {
+      const box = $("presetPills");
+      box.innerHTML = "";
+      PRESETS.forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "preset-btn" + (state.presetId === p.id ? " active" : "");
+        btn.textContent = p.name;
+        btn.onclick = () => applyPreset(p.id);
+        box.appendChild(btn);
+      });
+    }
+
+    function renderTapPhrases() {
+      const box = $("tapPhrasesList");
+      box.innerHTML = "";
+      state.tapPhrases.forEach((phrase, idx) => {
+        const div = document.createElement("div");
+        div.className = "tap-item";
+        div.innerHTML = `
+          <div class="section-head">
+            <span style="font-size:0.82rem; color:var(--muted);">جملة رقم ${idx + 1}</span>
+            <button type="button" class="btn-danger btn-sm" data-del-tap="${idx}">حذف</button>
+          </div>
+          <input type="text" value="${escapeAttr(phrase)}" data-tap-idx="${idx}" />
+        `;
+        box.appendChild(div);
+      });
+
+      box.querySelectorAll("[data-tap-idx]").forEach(inp => {
+        inp.addEventListener("input", (e) => {
+          state.tapPhrases[Number(e.target.dataset.tapIdx)] = e.target.value;
+          renderSummary();
+        });
+      });
+
+      box.querySelectorAll("[data-del-tap]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          state.tapPhrases.splice(Number(e.target.dataset.delTap), 1);
+          renderTapPhrases();
+          renderSummary();
+        });
+      });
+    }
+
+    function renderSections() {
+      const box = $("sectionsList");
+      box.innerHTML = "";
+      state.sections.forEach((sec, idx) => {
+        const div = document.createElement("div");
+        div.className = "section-box";
+        div.innerHTML = `
+          <div class="section-head">
+            <strong>قسم ${idx + 1}</strong>
+            <button type="button" class="btn-danger btn-sm" data-del-sec="${idx}">حذف القسم</button>
+          </div>
+          <div class="field">
+            <label>عنوان القسم</label>
+            <input type="text" value="${escapeAttr(sec.title)}" data-sec-title="${idx}" />
+          </div>
+          <div class="field">
+            <label>نص أو ذكرى القسم</label>
+            <textarea data-sec-note="${idx}">${escapeHtml(sec.note)}</textarea>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>رابط صورة (اختياري)</label>
+            <input type="text" value="${escapeAttr(sec.image || "")}" placeholder="https://..." data-sec-img="${idx}" />
+          </div>
+        `;
+        box.appendChild(div);
+      });
+
+      box.querySelectorAll("[data-sec-title]").forEach(el => {
+        el.addEventListener("input", e => {
+          state.sections[Number(e.target.dataset.secTitle)].title = e.target.value;
+          renderSummary();
+        });
+      });
+      box.querySelectorAll("[data-sec-note]").forEach(el => {
+        el.addEventListener("input", e => {
+          state.sections[Number(e.target.dataset.secNote)].note = e.target.value;
+          renderSummary();
+        });
+      });
+      box.querySelectorAll("[data-sec-img]").forEach(el => {
+        el.addEventListener("input", e => {
+          state.sections[Number(e.target.dataset.secImg)].image = e.target.value.trim();
+        });
+      });
+      box.querySelectorAll("[data-del-sec]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          state.sections.splice(Number(e.target.dataset.delSec), 1);
+          renderSections();
+          renderSummary();
+        });
+      });
+    }
+
+    function renderPlaylist() {
+      const box = $("playlistList");
+      box.innerHTML = "";
+      if (!state.playlist.length) {
+        box.innerHTML = `<div style="font-size:0.84rem; color:var(--muted);">لا توجد مقاطع موسيقية مضافة حالياً.</div>`;
+        return;
       }
-      renderOrder();
-
-      document.getElementById("tracks-container").innerHTML = "";
-      (data.tr || []).forEach(t => addTrack(t.t, t.u));
-      if (!(data.tr || []).length) addTrack("الأغنية الرئيسية", "");
-
-      document.getElementById("cards-container").innerHTML = "";
-      (data.c || []).forEach(c => addCard(c.f, c.b));
-
-      document.getElementById("photos-container").innerHTML = "";
-      (data.g || []).forEach(g => addPhoto(g.u, g.t));
-
-      document.getElementById("notes-container").innerHTML = "";
-      (data.nt || []).forEach(n => addNote(n.t, n.b));
-    }
-
-    function resetBlank() {
-      applyPayloadToForm({
-        oc: "love", ly: "stack", fn: "Cairo", rd: "24px",
-        pr: "#ff4d7d", bg: "#120618", ef: "hearts", dn: 36, br: "yes",
-        n: "", s: "إسلام", p: "", d: "2025-09-21", b: "", sb: "", l: "",
-        tr: [{ t: "الأغنية الرئيسية", u: "" }],
-        ord: ["counter", "letter", "cards", "notes", "gallery"],
-        c: [{ f: "كارت أول 🤍", b: "" }],
-        g: [],
-        nt: []
+      state.playlist.forEach((tr, idx) => {
+        const div = document.createElement("div");
+        div.className = "track-item";
+        div.innerHTML = `
+          <div class="section-head">
+            <strong>مقطع ${idx + 1}</strong>
+            <button type="button" class="btn-danger btn-sm" data-del-tr="${idx}">حذف</button>
+          </div>
+          <div class="row-2">
+            <input type="text" value="${escapeAttr(tr.name || "")}" placeholder="اسم المقطع" data-tr-name="${idx}" />
+            <input type="text" value="${escapeAttr(tr.url || "")}" placeholder="رابط ملف صوتي MP3" data-tr-url="${idx}" />
+          </div>
+        `;
+        box.appendChild(div);
       });
-      showToast("تم تجهيز نموذج هدية جديدة 📄");
+
+      box.querySelectorAll("[data-tr-name]").forEach(el => {
+        el.addEventListener("input", e => { state.playlist[Number(e.target.dataset.trName)].name = e.target.value; });
+      });
+      box.querySelectorAll("[data-tr-url]").forEach(el => {
+        el.addEventListener("input", e => { state.playlist[Number(e.target.dataset.trUrl)].url = e.target.value.trim(); });
+      });
+      box.querySelectorAll("[data-del-tr]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          state.playlist.splice(Number(e.target.dataset.delTr), 1);
+          renderPlaylist();
+        });
+      });
     }
 
-    // المسودات
+    function renderSummary() {
+      $("quickSummaryBox").innerHTML = `
+        <div style="font-weight:800; font-size:1rem; margin-bottom:6px;">${escapeHtml(state.title || "بدون عنوان")}</div>
+        <div style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;">${escapeHtml(state.subtitle || "")}</div>
+        <div style="font-size:0.82rem;">
+          • التخطيط: <strong>${escapeHtml(state.layout)}</strong> • المؤثر: <strong>${escapeHtml(state.effect)}</strong><br/>
+          • الرسالة الكبيرة: <strong>${state.hideBigLetter ? "مخبأة بزر فتح عند الضغط" : "ظاهرة مباشرة"}</strong><br/>
+          • تفاعل ضغط القلوب والجمل: <strong>${state.tapEnabled ? `مفعّل (${state.tapPhrases.length} جمل)` : "متوقف"}</strong><br/>
+          • عدد الأقسام: <strong>${state.sections.length}</strong>
+        </div>
+      `;
+    }
+
+    function encodeGiftPayload(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function buildGiftUrl() {
+      readStateFromInputs();
+      const payload = encodeGiftPayload(state);
+      const base = window.location.href.split("#")[0].replace(/index\.html$/i, "");
+      const cleanBase = base.endsWith("/") ? base : base + "/";
+      return `${cleanBase}gift.html#${payload}`;
+    }
+
     function getDrafts() {
-      try { return JSON.parse(localStorage.getItem(DRAFTS_KEY) || "[]"); }
-      catch (e) { return []; }
+      try {
+        const raw = localStorage.getItem(DRAFTS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
     }
 
-    function saveDraft() {
-      const nameInput = document.getElementById("draft-name").value.trim();
-      const recipient = document.getElementById("f-name").value.trim() || "بدون اسم";
-      const title = nameInput || `هدية لـ ${recipient}`;
-      const drafts = getDrafts();
-      const payload = collectPayload();
-      const existingIdx = drafts.findIndex(x => x.title === title);
-      const item = { id: Date.now(), title, updated: new Date().toLocaleDateString("ar-EG"), payload };
-      if (existingIdx >= 0) drafts[existingIdx] = item;
-      else drafts.unshift(item);
-      localStorage.setItem(DRAFTS_KEY, JSON.stringify(drafts));
+    function saveDrafts(list) {
+      localStorage.setItem(DRAFTS_KEY, JSON.stringify(list));
       renderDrafts();
-      showToast(`تم حفظ المسودة "${title}" 💾`);
-    }
-
-    function loadDraft(id) {
-      const item = getDrafts().find(x => x.id === id);
-      if (!item) return;
-      document.getElementById("draft-name").value = item.title;
-      applyPayloadToForm(item.payload);
-      showToast(`تم تحميل "${item.title}"`);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function deleteDraft(id) {
-      const next = getDrafts().filter(x => x.id !== id);
-      localStorage.setItem(DRAFTS_KEY, JSON.stringify(next));
-      renderDrafts();
-      showToast("تم حذف المسودة");
     }
 
     function renderDrafts() {
-      const box = document.getElementById("drafts-list");
       const drafts = getDrafts();
+      $("draftsCountBadge").textContent = drafts.length;
+      const box = $("draftsList");
+      box.innerHTML = "";
       if (!drafts.length) {
-        box.innerHTML = `<div style="font-size:0.8rem; color:var(--muted);">لا توجد مسودات محفوظة بعد.</div>`;
+        box.innerHTML = `<div style="font-size:0.84rem; color:var(--muted);">لا توجد مسودات محفوظة بعد.</div>`;
         return;
       }
-      box.innerHTML = drafts.map(d => `
-        <div class="draft-item">
-          <div>
-            <strong style="font-size:0.9rem;">${d.title}</strong>
-            <div style="font-size:0.74rem; color:var(--muted);">آخر تحديث: ${d.updated}</div>
+      drafts.forEach((d, i) => {
+        const div = document.createElement("div");
+        div.className = "draft-item";
+        div.innerHTML = `
+          <div style="font-weight:700; font-size:0.9rem;">${escapeHtml(d.name || "مسودة بدون اسم")}</div>
+          <div style="font-size:0.78rem; color:var(--muted); margin:3px 0 8px;">${escapeHtml(d.savedAt || "")}</div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-secondary btn-sm" data-load-draft="${i}">فتح المسودة</button>
+            <button type="button" class="btn-danger btn-sm" data-del-draft="${i}">حذف</button>
           </div>
-          <div class="order-controls">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="loadDraft(${d.id})">فتح للتعديل</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteDraft(${d.id})">حذف</button>
-          </div>
-        </div>`).join("");
+        `;
+        box.appendChild(div);
+      });
+
+      box.querySelectorAll("[data-load-draft]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          const idx = Number(e.target.dataset.loadDraft);
+          const item = getDrafts()[idx];
+          if (item && item.data) {
+            state = { ...state, ...item.data };
+            syncInputsFromState();
+            showToast("تم تحميل المسودة");
+          }
+        });
+      });
+
+      box.querySelectorAll("[data-del-draft]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          const idx = Number(e.target.dataset.delDraft);
+          const list = getDrafts();
+          list.splice(idx, 1);
+          saveDrafts(list);
+          showToast("تم حذف المسودة");
+        });
+      });
     }
 
-    renderOrder();
-    renderDrafts();
-    addTrack("الأغنية الرئيسية", "");
-    addCard("رسالة أولى 🤍", "اكتب هنا كلامك الخاص.");
-    addCard("رسالة تانية ✨", "اكتب هنا كلامك الخاص.");
-    addPhoto("", "ذكرى مميزة");
-
-    function encodeData(obj) {
-      const json = JSON.stringify(obj);
-      const bytes = new TextEncoder().encode(json);
-      let bin = "";
-      bytes.forEach(b => bin += String.fromCharCode(b));
-      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    function escapeHtml(str) {
+      return String(str || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
     }
 
-    let finalUrl = "";
-
-    function generateGift() {
-      const payload = collectPayload();
-      const encoded = encodeData(payload);
-      const basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
-      finalUrl = basePath + "gift.html#" + encoded;
-
-      document.getElementById("generated-url").textContent = finalUrl;
-      document.getElementById("result-box").style.display = "block";
-      document.getElementById("result-box").scrollIntoView({ behavior: "smooth" });
+    function escapeAttr(str) {
+      return escapeHtml(str).replaceAll("'", "&#39;");
     }
 
-    function copyGiftUrl() {
-      if (!finalUrl) return;
-      navigator.clipboard.writeText(finalUrl).then(() => showToast("تم نسخ الرابط بنجاح! ✅"));
-    }
+    // الأحداث
+    $("unlockBtn").addEventListener("click", () => {
+      if ($("adminPassInput").value.trim() === ADMIN_PASS) {
+        $("lockScreen").style.display = "none";
+        $("studioApp").classList.add("active");
+        syncInputsFromState();
+        renderDrafts();
+      } else {
+        $("lockError").textContent = "كلمة المرور غير صحيحة.";
+      }
+    });
 
-    function previewGift() {
-      if (finalUrl) window.open(finalUrl, "_blank");
-    }
+    $("adminPassInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") $("unlockBtn").click();
+    });
+
+    $("logoutBtn").addEventListener("click", () => {
+      $("studioApp").classList.remove("active");
+      $("lockScreen").style.display = "flex";
+      $("adminPassInput").value = "";
+      $("lockError").textContent = "";
+    });
+
+    ["recipientName", "senderName", "occasionDate", "occasionLabel", "giftTitle", "giftSubtitle",
+     "hideBigLetterToggle", "openLetterBtnText", "bigLetterTitle", "bigLetterBody",
+     "tapGameEnabled", "tapButtonLabel", "tapOrderMode", "layoutMode", "fontFamily",
+     "effectType", "entranceAnim", "effectDensity", "borderRadius",
+     "bgColor", "cardColor", "accentColor", "textColor"].forEach(id => {
+      $(id).addEventListener("input", readStateFromInputs);
+      $(id).addEventListener("change", readStateFromInputs);
+    });
+
+    $("applyPlaceholdersBtn").addEventListener("click", applyPlaceholdersNow);
+
+    $("addTapPhraseBtn").addEventListener("click", () => {
+      state.tapPhrases.push("جملة جديدة مع كل ضغطة لـ [الاسم]");
+      renderTapPhrases();
+      renderSummary();
+    });
+
+    $("addSectionBtn").addEventListener("click", () => {
+      state.sections.push({ title: "قسم جديد", note: "اكتب هنا ذكرى أو رسالة قصيرة...", image: "" });
+      renderSections();
+      renderSummary();
+    });
+
+    $("addTrackBtn").addEventListener("click", () => {
+      state.playlist.push({ name: "موسيقى هادية", url: "" });
+      renderPlaylist();
+    });
+
+    $("generateLinkBtn").addEventListener("click", () => {
+      const url = buildGiftUrl();
+      $("generatedLinkBox").textContent = url;
+      $("openGiftAnchor").href = url;
+      showToast("تم توليد رابط الهدية بنجاح");
+    });
+
+    $("copyLinkBtn").addEventListener("click", async () => {
+      const txt = $("generatedLinkBox").textContent.trim();
+      if (!txt || txt.startsWith("اضغط على")) {
+        showToast("ولّد الرابط أولاً");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast("تم نسخ الرابط");
+      } catch {
+        showToast("انسخ الرابط من الصندوق مباشرة");
+      }
+    });
+
+    $("saveDraftBtn").addEventListener("click", () => {
+      readStateFromInputs();
+      const drafts = getDrafts();
+      drafts.unshift({
+        name: `${state.title || "هدية"} (${state.recipientName || "بدون اسم"})`,
+        savedAt: new Date().toLocaleString("ar-EG"),
+        data: JSON.parse(JSON.stringify(state))
+      });
+      saveDrafts(drafts.slice(0, 25));
+      showToast("تم حفظ المسودة في المتصفح");
+    });
   </script>
 </body>
 </html>
