@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هديتك الخاصة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1b1024;
+      --card: #2b1938;
+      --accent: #ff6b9d;
+      --text: #fff5f9;
+      --radius: 22px;
+      --font: 'Cairo', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.75;
+    }
+
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      top: -40px;
+      animation: fallLinear linear infinite;
+      opacity: 0.78;
+      user-select: none;
+    }
+
+    @keyframes fallLinear {
+      0% { transform: translateY(-40px) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    .floating-tap-heart {
+      position: fixed;
+      bottom: 85px;
+      font-size: 1.5rem;
+      pointer-events: none;
+      z-index: 40;
+      animation: riseHeart 1.35s ease-out forwards;
+    }
+
+    @keyframes riseHeart {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-140px) scale(1.45); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 16px 90px;
+    }
+
+    .anim-burst { animation: animBurst 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes animBurst {
+      0% { opacity: 0; transform: scale(0.9) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .anim-fade-up { animation: animFadeUp 0.7s ease-out both; }
+    @keyframes animFadeUp {
+      0% { opacity: 0; transform: translateY(22px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim-zoom-soft { animation: animZoomSoft 0.7s ease-out both; }
+    @keyframes animZoomSoft {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      line-height: 1.35;
+    }
+
+    .hero p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 1rem;
+    }
+
+    .card-box {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: calc(var(--radius) * 0.65);
+      padding: 12px 20px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+
+    .btn-accent:active { transform: scale(0.97); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: calc(var(--radius) * 0.65);
+      padding: 9px 15px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .letter-panel {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .letter-panel.open {
+      display: block;
+      animation: revealLetter 0.55s ease-out both;
+    }
+
+    @keyframes revealLetter {
+      0% { opacity: 0; transform: translateY(12px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .tap-box {
+      text-align: center;
+    }
+
+    .tap-result {
+      margin-top: 14px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: calc(var(--radius) * 0.7);
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .tap-counter {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      opacity: 0.75;
+    }
+
+    /* التخطيطات */
+    .layout-stack { display: flex; flex-direction: column; gap: 14px; }
+
+    .layout-bento {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .layout-timeline {
+      position: relative;
+      padding-right: 22px;
+      border-right: 3px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .layout-slideshow .slide-item { display: none; }
+    .layout-slideshow .slide-item.active {
+      display: block;
+      animation: revealLetter 0.45s ease both;
+    }
+
+    .slide-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .sec-card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .sec-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    .sec-card p {
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    .sec-card img {
+      margin-top: 12px;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: calc(var(--radius) * 0.75);
+      display: block;
+    }
+
+    .music-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: rgba(20, 14, 28, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 8px 16px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-size: 0.84rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .music-bar.show { display: flex; }
+
+    .sender-sign {
+      text-align: center;
+      margin-top: 24px;
+      font-weight: 700;
+      opacity: 0.88;
+    }
+  </style>
+</head>
+<body>
+  <div class="fx-layer" id="fxLayer"></div>
+
+  <div class="container" id="giftContainer">
+    <div class="hero" id="heroBox">
+      <div class="badge" id="occasionBadge">هدية خاصة</div>
+      <h1 id="giftTitle">هديتك جاهزة</h1>
+      <p id="giftSubtitle"></p>
+    </div>
+
+    <!-- الرسالة الكبيرة وزر الفتح -->
+    <div class="card-box" id="letterCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <strong id="bigLetterHeading" style="font-size:1.12rem;">رسالة من القلب</strong>
+        <button type="button" class="btn-accent" id="toggleLetterBtn">افتح الرسالة</button>
+      </div>
+      <div class="letter-panel" id="letterPanel">
+        <div id="bigLetterText" style="white-space:pre-line; font-size:1rem;"></div>
+      </div>
+    </div>
+
+    <!-- تفاعل ضغط القلوب والجمل المتتالية -->
+    <div class="card-box tap-box" id="tapCard" style="display:none;">
+      <button type="button" class="btn-accent" id="tapHeartBtn">ابعَت قلب</button>
+      <div class="tap-result" id="tapPhraseOut">اضغط على الزر لتبدأ أول جملة...</div>
+      <div class="tap-counter" id="tapCountOut">عدد القلوب المرسلة: 0</div>
+    </div>
+
+    <!-- الأقسام الديناميكية -->
+    <div id="sectionsWrapper"></div>
+
+    <div class="sender-sign" id="senderSign"></div>
+  </div>
+
+  <div class="music-bar" id="musicBar">
+    <button type="button" class="btn-ghost" id="toggleMusicBtn">تشغيل الموسيقى</button>
+    <span id="trackTitleLabel">موسيقى مستمرة</span>
+    <button type="button" class="btn-ghost" id="nextTrackBtn">التالي</button>
+  </div>
+
+  <script>
+    function decodeGiftPayload() {
+      const hash = window.location.hash ? window.location.hash.slice(1) : "";
+      if (!hash) return null;
+      try {
+        let b64 = hash.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        const jsonStr = new TextDecoder().decode(bytes);
+        return JSON.parse(jsonStr);
+      } catch {
+        return null;
+      }
+    }
+
+    const fallbackGift = {
+      recipientName: "حبيبي / صديقي",
+      senderName: "إسلام",
+      occasionDate: "",
+      occasionLabel: "هدية خاصة",
+      title: "هدية مميزة من القلب",
+      subtitle: "مساحة مليانة كلام حلو وتفاصيل بسيطة.",
+      hideBigLetter: true,
+      openLetterBtnText: "افتح الرسالة الكبيرة",
+      bigLetterTitle: "رسالة من القلب",
+      bigLetterBody: "أهلاً بك في هديتك الخاصة. تم تجهيز هذه الصفحة لتعرض رسالتك واللحظات الجميلة بشكل تفاعلي سلس.",
+      tapEnabled: true,
+      tapLabel: "ابعَت قلب وشوف الجملة",
+      tapOrder: "sequential",
+      tapPhrases: [
+        "الضغطة الأولى: بداية يوم حلو ومليان خير.",
+        "الضغطة التانية: وجود الأشخاص الطيبين بيفرق دايماً.",
+        "الضغطة التالتة: والجاي أحلى بإذن الله."
+      ],
+      layout: "stack",
+      font: "'Cairo', sans-serif",
+      effect: "hearts",
+      entrance: "burst",
+      density: 30,
+      radius: 22,
+      bgColor: "#1b1024",
+      cardColor: "#2b1938",
+      accentColor: "#ff6b9d",
+      textColor: "#fff5f9",
+      sections: [],
+      playlist: []
+    };
+
+    const gift = { ...fallbackGift, ...(decodeGiftPayload() || {}) };
+    const $ = (id) => document.getElementById(id);
+
+    function applyThemeAndEntrance() {
+      const root = document.documentElement;
+      root.style.setProperty("--bg", gift.bgColor || "#1b1024");
+      root.style.setProperty("--card", gift.cardColor || "#2b1938");
+      root.style.setProperty("--accent", gift.accentColor || "#ff6b9d");
+      root.style.setProperty("--text", gift.textColor || "#fff5f9");
+      root.style.setProperty("--radius", (Number(gift.radius) || 22) + "px");
+      root.style.setProperty("--font", gift.font || "'Cairo', sans-serif");
+
+      const container = $("giftContainer");
+      if (gift.entrance === "fade-up") container.classList.add("anim-fade-up");
+      else if (gift.entrance === "zoom-soft") container.classList.add("anim-zoom-soft");
+      else container.classList.add("anim-burst");
+    }
+
+    function renderEffects() {
+      const layer = $("fxLayer");
+      layer.innerHTML = "";
+      const count = Math.min(80, Math.max(0, Number(gift.density) || 0));
+      if (!count) return;
+
+      const map = {
+        hearts: ["💗", "💖", "💕", "✨"],
+        stars: ["✦", "✧", "⭐", "✨"],
+        petals: ["🌸", "🌷", "❀", "✨"],
+        confetti: ["🎉", "🎊", "✨", "💛"],
+        glow: ["•", "✦", "◦"]
+      };
+      const glyphs = map[gift.effect] || map.hearts;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "particle";
+        el.textContent = glyphs[i % glyphs.length];
+        el.style.left = (Math.random() * 100) + "%";
+        el.style.fontSize = (13 + Math.random() * 14) + "px";
+        el.style.animationDuration = (6 + Math.random() * 7) + "s";
+        el.style.animationDelay = (-Math.random() * 8) + "s";
+        if (gift.effect === "glow") el.style.color = gift.accentColor || "#ff6b9d";
+        layer.appendChild(el);
+      }
+    }
+
+    function renderHeaderAndLetter() {
+      document.title = gift.title || "هديتك الخاصة";
+      const badgeParts = [gift.occasionLabel, gift.occasionDate].filter(Boolean);
+      $("occasionBadge").textContent = badgeParts.length ? badgeParts.join(" • ") : "هدية خاصة";
+      $("giftTitle").textContent = gift.title || "هديتك الخاصة";
+      $("giftSubtitle").textContent = gift.subtitle || "";
+
+      $("bigLetterHeading").textContent = gift.bigLetterTitle || "رسالة من القلب";
+      $("bigLetterText").textContent = gift.bigLetterBody || "";
+      $("toggleLetterBtn").textContent = gift.openLetterBtnText || "افتح الرسالة الكبيرة";
+
+      if (gift.hideBigLetter) {
+        $("letterPanel").classList.remove("open");
+        $("toggleLetterBtn").style.display = "inline-block";
+      } else {
+        $("letterPanel").classList.add("open");
+        $("toggleLetterBtn").style.display = "none";
+      }
+
+      $("toggleLetterBtn").addEventListener("click", () => {
+        const panel = $("letterPanel");
+        const isOpen = panel.classList.toggle("open");
+        $("toggleLetterBtn").textContent = isOpen
+          ? "إخفاء الرسالة"
+          : (gift.openLetterBtnText || "افتح الرسالة الكبيرة");
+      });
+
+      if (gift.senderName) {
+        $("senderSign").textContent = `من: ${gift.senderName}`;
+      }
+    }
+
+    function renderTapGame() {
+      const phrases = Array.isArray(gift.tapPhrases) ? gift.tapPhrases.filter(Boolean) : [];
+      if (!gift.tapEnabled || !phrases.length) {
+        $("tapCard").style.display = "none";
+        return;
+      }
+
+      $("tapCard").style.display = "block";
+      $("tapHeartBtn").textContent = gift.tapLabel || "ابعَت قلب وشوف الجملة";
+
+      let clicks = 0;
+      let seqIdx = 0;
+
+      $("tapHeartBtn").addEventListener("click", () => {
+        clicks += 1;
+        let chosen = "";
+        if (gift.tapOrder === "random") {
+          chosen = phrases[Math.floor(Math.random() * phrases.length)];
+        } else {
+          chosen = phrases[seqIdx % phrases.length];
+          seqIdx += 1;
+        }
+
+        $("tapPhraseOut").textContent = chosen;
+        $("tapCountOut").textContent = `عدد القلوب المرسلة: ${clicks}`;
+
+        const fly = document.createElement("div");
+        fly.className = "floating-tap-heart";
+        fly.textContent = "💖";
+        fly.style.left = (25 + Math.random() * 50) + "%";
+        document.body.appendChild(fly);
+        setTimeout(() => fly.remove(), 1400);
+      });
+    }
+
+    function renderSections() {
+      const wrapper = $("sectionsWrapper");
+      const sections = Array.isArray(gift.sections) ? gift.sections : [];
+      wrapper.innerHTML = "";
+      if (!sections.length) return;
+
+      const mode = gift.layout || "stack";
+      const listEl = document.createElement("div");
+      listEl.className = "layout-" + mode;
+
+      sections.forEach((sec, idx) => {
+        const card = document.createElement("div");
+        card.className = "sec-card slide-item" + (mode === "slideshow" && idx === 0 ? " active" : "");
+
+        const h3 = document.createElement("h3");
+        h3.textContent = sec.title || `قسم ${idx + 1}`;
+        card.appendChild(h3);
+
+        if (sec.note) {
+          const p = document.createElement("p");
+          p.textContent = sec.note;
+          card.appendChild(p);
+        }
+
+        if (sec.image) {
+          const img = document.createElement("img");
+          img.src = sec.image;
+          img.alt = sec.title || "";
+          img.loading = "lazy";
+          card.appendChild(img);
+        }
+
+        listEl.appendChild(card);
+      });
+
+      wrapper.appendChild(listEl);
+
+      if (mode === "slideshow" && sections.length > 1) {
+        let currentSlide = 0;
+        const slides = listEl.querySelectorAll(".slide-item");
+        const ctrl = document.createElement("div");
+        ctrl.className = "slide-controls";
+        ctrl.innerHTML = `
+          <button type="button" class="btn-ghost" id="prevSlideBtn">السابق</button>
+          <span id="slideIndicator">1 / ${slides.length}</span>
+          <button type="button" class="btn-ghost" id="nextSlideBtn">التالي</button>
+        `;
+        wrapper.appendChild(ctrl);
+
+        function showSlide(nextIdx) {
+          slides[currentSlide].classList.remove("active");
+          currentSlide = (nextIdx + slides.length) % slides.length;
+          slides[currentSlide].classList.add("active");
+          $("slideIndicator").textContent = `${currentSlide + 1} / ${slides.length}`;
+        }
+
+        $("prevSlideBtn").addEventListener("click", () => showSlide(currentSlide - 1));
+        $("nextSlideBtn").addEventListener("click", () => showSlide(currentSlide + 1));
+      }
+    }
+
+    function renderPlaylist() {
+      const tracks = Array.isArray(gift.playlist)
+        ? gift.playlist.filter(t => t && t.url && t.url.trim())
+        : [];
+      if (!tracks.length) return;
+
+      const bar = $("musicBar");
+      bar.classList.add("show");
+
+      const audio = new Audio();
+      audio.preload = "metadata";
+      let idx = 0;
+      let playing = false;
+
+      function loadTrack(i) {
+        idx = (i + tracks.length) % tracks.length;
+        audio.src = tracks[idx].url.trim();
+        $("trackTitleLabel").textContent = tracks[idx].name || `مقطع ${idx + 1}`;
+      }
+
+      audio.addEventListener("ended", () => {
+        loadTrack(idx + 1);
+        if (playing) audio.play().catch(() => {});
+      });
+
+      $("toggleMusicBtn").addEventListener("click", async () => {
+        if (!audio.src) loadTrack(0);
+        if (!playing) {
+          try {
+            await audio.play();
+            playing = true;
+            $("toggleMusicBtn").textContent = "إيقاف مؤقت";
+          } catch {
+            $("toggleMusicBtn").textContent = "تعذر التشغيل";
+          }
+        } else {
+          audio.pause();
+          playing = false;
+          $("toggleMusicBtn").textContent = "تشغيل الموسيقى";
+        }
+      });
+
+      $("nextTrackBtn").addEventListener("click", async () => {
+        loadTrack(idx + 1);
+        if (playing) {
+          try { await audio.play(); } catch {}
+        }
+      });
+    }
+
+    applyThemeAndEntrance();
+    renderEffects();
+    renderHeaderAndLetter();
+    renderTapGame();
+    renderSections();
+    renderPlaylist();
+  </script>
+</body>
+</html>
