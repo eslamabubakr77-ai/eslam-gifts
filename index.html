@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>استوديو إسلام الشامل للهدايا 🎁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0612;
+      --card: rgba(30, 14, 42, 0.9);
+      --primary: #ff4d7d;
+      --secondary: #ffb3c6;
+      --gold: #ffd166;
+      --text: #fff5f8;
+      --muted: #cbb2be;
+      --border: rgba(255, 179, 198, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #260b2e 0%, #0c0612 72%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 80px;
+      line-height: 1.6;
+    }
+
+    #admin-lock {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #2a0c32 0%, #09030d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+    }
+
+    .lock-card h1 { font-size: 1.4rem; color: var(--secondary); margin: 10px 0 6px; }
+    .lock-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(12, 5, 18, 0.84);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+      margin-bottom: 10px;
+      transition: border-color 0.2s;
+    }
+
+    input[type="color"] { height: 44px; padding: 4px 6px; cursor: pointer; }
+    input[type="range"] { padding: 4px 0; background: transparent; border: none; accent-color: var(--primary); }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+    .ltr-input { direction: ltr; text-align: left; }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #b51746);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(255, 77, 125, 0.28);
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { width: auto; padding: 7px 12px; font-size: 0.8rem; border-radius: 10px; box-shadow: none; }
+    .btn-secondary { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border); box-shadow: none; }
+    .btn-add { background: rgba(74, 222, 128, 0.14); border: 1px dashed #4ade80; color: #86efac; box-shadow: none; margin-top: 6px; }
+    .btn-danger { background: rgba(248, 113, 113, 0.16); border: 1px solid rgba(248, 113, 113, 0.45); color: #fca5a5; box-shadow: none; }
+    .btn-gold { background: rgba(255, 209, 102, 0.16); border: 1px solid rgba(255, 209, 102, 0.45); color: var(--gold); box-shadow: none; }
+
+    .wrapper { max-width: 760px; margin: 0 auto; display: none; }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+    }
+
+    .header h1 { font-size: 1.5rem; color: var(--secondary); }
+    .header p { font-size: 0.88rem; color: var(--muted); }
+
+    .section-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-box h2 {
+      font-size: 1.06rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 6px;
+    }
+
+    label { display: block; font-size: 0.84rem; color: var(--secondary); margin-bottom: 4px; font-weight: 600; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 600px) {
+      .themes-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .theme-option {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      background: rgba(12, 5, 18, 0.55);
+      transition: 0.2s;
+    }
+
+    .theme-option.active {
+      border-color: var(--gold);
+      background: rgba(255, 209, 102, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .theme-swatch { height: 22px; border-radius: 8px; margin-bottom: 6px; }
+    .theme-title { font-weight: 700; font-size: 0.88rem; color: #fff; }
+    .theme-sub { font-size: 0.72rem; color: var(--muted); }
+
+    .order-item, .draft-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(12, 5, 18, 0.65);
+      border: 1px solid rgba(255, 179, 198, 0.15);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .order-controls { display: flex; gap: 6px; align-items: center; }
+
+    .dyn-item {
+      background: rgba(12, 5, 18, 0.55);
+      border: 1px solid rgba(255, 179, 198, 0.15);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .dyn-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    #result-box {
+      display: none;
+      background: rgba(24, 48, 34, 0.9);
+      border: 1.5px solid #4ade80;
+      border-radius: 20px;
+      padding: 20px 16px;
+      margin-top: 20px;
+    }
+
+    #result-box h3 { color: #86efac; margin-bottom: 8px; font-size: 1.1rem; }
+    .url-display {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      color: #dcfce7;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      word-break: break-all;
+      direction: ltr;
+      margin-bottom: 12px;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #22c55e;
+      color: #052e16;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: none;
+      z-index: 99999;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="admin-lock">
+    <div class="lock-card">
+      <div style="font-size: 42px;">🎁</div>
+      <h1>استوديو إسلام الشامل</h1>
+      <p>أدخل كلمة السر الخاصة بيك لفتح لوحة الهدايا</p>
+      <input type="password" id="admin-pass" class="ltr-input" style="text-align:center;" placeholder="كلمة سر الأدمن" />
+      <button class="btn" onclick="unlockAdmin()">دخول الاستوديو ✨</button>
+      <div id="admin-err" style="color:#ff758f; font-size:0.85rem; margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <div class="wrapper" id="admin-panel">
+    <div class="header">
+      <h1>🎁 استوديو إسلام لتصميم الهدايا وتغيير طرق عرضها</h1>
+      <p>قوالب لكل المناسبات • طرق عرض متعددة • مؤثرات بصرية • أغانٍ كاملة بلا حدود • حفظ مسودات</p>
+    </div>
+
+    <!-- 0. إدارة المسودات المحفوظة -->
+    <div class="section-box">
+      <h2>💾 المسودات المحفوظة على جهازك</h2>
+      <div class="grid-2" style="margin-bottom: 8px;">
+        <input type="text" id="draft-name" placeholder="اسم المسودة (مثال: هدية أمي - عيد الأم)" style="margin-bottom:0;" />
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-gold btn-sm" style="flex:1;" onclick="saveDraft()">💾 حفظ مسودة</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="resetBlank()">📄 هدية جديدة</button>
+        </div>
+      </div>
+      <div id="drafts-list"></div>
+    </div>
+
+    <!-- 1. القالب وطريقة العرض والألوان والمؤثرات -->
+    <div class="section-box">
+      <h2>1️⃣ قالب المناسبة وطريقة عرض الهدية</h2>
+      <div class="themes-grid" id="themes-list">
+        <div class="theme-option active" data-theme="love" onclick="selectOccasion('love', this)">
+          <div class="theme-swatch" style="background: linear-gradient(135deg, #ff4d7d, #2a0d2e);"></div>
+          <div class="theme-title">هدية حب ❤️</div>
+          <div class="theme-sub">رومانسي دافئ</div>
+        </div>
+        <div class="theme-option" data-theme="mother" onclick="selectOccasion('mother', this)">
+          <div class="theme-swatch" style="background: linear-gradient(135deg, #f472b6, #2d1224);"></div>
+          <div class="theme-title">هدية للأم 🌷</div>
+          <div class="theme-sub">حنون وراقي</div>
+        </div>
+        <div class="theme-option" data-theme="friend" onclick="selectOccasion('friend', this)">
+          <div class="theme-swatch" style="background: linear-gradient(135deg, #38bdf8, #0c192c);"></div>
+          <div class="theme-title">هدية لصديق/أخ 🤝</div>
+          <div class="theme-sub">جدعنة وأخوّة</div>
+        </div>
+        <div class="theme-option" data-theme="wife" onclick="selectOccasion('wife', this)">
+          <div class="theme-swatch" style="background: linear-gradient(135deg, #fbbf24, #261610);"></div>
+          <div class="theme-title">هدية للزوجة 💍</div>
+          <div class="theme-sub">ملكي فخم</div>
+        </div>
+        <div class="theme-option" data-theme="birthday" onclick="selectOccasion('birthday', this)">
+          <div class="theme-swatch" style="background: linear-gradient(135deg, #a855f7, #160b29);"></div>
+          <div class="theme-title">عيد ميلاد واحتفال 🎉</div>
+          <div class="theme-sub">بهجة وألوان</div>
+        </div>
+        <div class="theme-option" data-theme="gratitude" onclick="selectOccasion('gratitude', this)">
+          <div class="theme-swatch" style="background: linear-gradient(135deg, #34d399, #09211b);"></div>
+          <div class="theme-title">شكر وتقدير 🌟</div>
+          <div class="theme-sub">هادئ ومميز</div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label>طريقة عرض الهدية (Layout)</label>
+          <select id="f-layout">
+            <option value="stack">بطاقات متجاوبة (افتراضي)</option>
+            <option value="slides">شرائح عرض متتابعة (Slideshow)</option>
+            <option value="bento">شبكة بانورامية عصرية (Bento Grid)</option>
+            <option value="timeline">خط زمني متسلسل (Timeline)</option>
+          </select>
+        </div>
+        <div>
+          <label>نوع الخط العربي</label>
+          <select id="f-font">
+            <option value="Cairo">Cairo (عصري واضح)</option>
+            <option value="Amiri">Amiri (كلاسيكي أدبي)</option>
+            <option value="Tajawal">Tajawal (ناعم أنيق)</option>
+          </select>
+        </div>
+        <div>
+          <label>استدارة الحواف</label>
+          <select id="f-radius">
+            <option value="24px">دائرية ناعمة</option>
+            <option value="12px">شبه حادة حديثة</option>
+            <option value="34px">شديدة الاستدارة</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 6px;">
+        <div>
+          <label>اللون الأساسي</label>
+          <input type="color" id="f-primary" value="#ff4d7d" />
+        </div>
+        <div>
+          <label>لون الخلفية</label>
+          <input type="color" id="f-bg" value="#120618" />
+        </div>
+        <div>
+          <label>المؤثرات البصرية</label>
+          <select id="f-effect">
+            <option value="hearts">قلوب متطايرة ❤️</option>
+            <option value="stars">نجوم وبريق ✨</option>
+            <option value="petals">بتلات ورد وزهور 🌸</option>
+            <option value="confetti">احتفال وكونفيتي 🎊</option>
+            <option value="glow">هالة ضوئية وأضواء 💫</option>
+            <option value="none">بدون مؤثرات 🚫</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 6px;">
+        <div>
+          <label>كثافة المؤثرات البصرية (<span id="density-val">36</span> عنصر)</label>
+          <input type="range" id="f-density" min="10" max="85" value="36" oninput="document.getElementById('density-val').textContent=this.value" />
+        </div>
+        <div>
+          <label>انفجار احتفالي عند فتح القفل؟</label>
+          <select id="f-burst">
+            <option value="yes">نعم — احتفال بصري عند الفتح 🎉</option>
+            <option value="no">لا — دخول هادئ</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. البيانات الأساسية -->
+    <div class="section-box">
+      <h2>2️⃣ البيانات الأساسية والقفل والعداد</h2>
+      <div class="grid-2">
+        <div>
+          <label>اسم الشخص</label>
+          <input type="text" id="f-name" value="جنونتي" />
+        </div>
+        <div>
+          <label>اسم المرسل (أنت)</label>
+          <input type="text" id="f-sender" value="إسلام" />
+        </div>
+        <div>
+          <label>كلمة سر فتح الهدية</label>
+          <input type="text" id="f-pass" class="ltr-input" value="14/11/2010" />
+        </div>
+        <div>
+          <label>تاريخ بداية العداد</label>
+          <input type="date" id="f-date" class="ltr-input" value="2025-09-21" />
+        </div>
+      </div>
+      <label>الشارة / العنوان الصغير أعلى الهدية</label>
+      <input type="text" id="f-badge" value="بحبك أوي 🤍" />
+      <label>جملة الترحيب الرئيسية</label>
+      <input type="text" id="f-subtitle" value="رسالة من القلب ليكي إنتي وبس" />
+    </div>
+
+    <!-- 3. الأغاني / المقاطع الصوتية الكاملة بلا حدود -->
+    <div class="section-box">
+      <h2>3️⃣ الأغاني والمقاطع الصوتية (تشتغل كاملة بلا حدود)</h2>
+      <div id="tracks-container"></div>
+      <button type="button" class="btn btn-add btn-sm" onclick="addTrack()">+ إضافة أغنية / مقطع صوتي جديد</button>
+    </div>
+
+    <!-- 4. ترتيب أقسام الهدية -->
+    <div class="section-box">
+      <h2>4️⃣ ترتيب أقسام الهدية</h2>
+      <div id="order-container"></div>
+    </div>
+
+    <!-- 5. الرسالة الكبيرة + فقرات إضافية -->
+    <div class="section-box">
+      <h2>5️⃣ الرسالة الكبيرة + فقرات إضافية</h2>
+      <label>الرسالة التفاعلية الأساسية</label>
+      <textarea id="f-letter" rows="5" placeholder="اكتب رسالتك هنا..."></textarea>
+
+      <label style="margin-top: 8px;">فقرات إضافية (بلا حدود)</label>
+      <div id="notes-container"></div>
+      <button type="button" class="btn btn-add btn-sm" onclick="addNote()">+ إضافة فقرة جديدة</button>
+    </div>
+
+    <!-- 6. الكروت التفاعلية -->
+    <div class="section-box">
+      <h2>6️⃣ الكروت التفاعلية (بلا حدود)</h2>
+      <div id="cards-container"></div>
+      <button type="button" class="btn btn-add btn-sm" onclick="addCard()">+ إضافة كارت جديد</button>
+    </div>
+
+    <!-- 7. معرض الصور -->
+    <div class="section-box">
+      <h2>7️⃣ معرض الصور (بلا حدود)</h2>
+      <div id="photos-container"></div>
+      <button type="button" class="btn btn-add btn-sm" onclick="addPhoto()">+ إضافة صورة جديدة</button>
+    </div>
+
+    <button class="btn" onclick="generateGift()">🚀 إنشاء رابط الهدية الجاهز</button>
+
+    <div id="result-box">
+      <h3>✅ رابط الهدية جاهز للإرسال!</h3>
+      <div class="url-display" id="generated-url"></div>
+      <button class="btn" onclick="copyGiftUrl()">📋 نسخ الرابط</button>
+      <button class="btn btn-secondary" style="margin-top: 8px;" onclick="previewGift()">👁️ معاينة الهدية</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">تم التنفيذ بنجاح! ✅</div>
+
+  <script>
+    const ADMIN_PASSWORD = "eslam2026";
+    const DRAFTS_KEY = "eslam_gift_drafts_v1";
+
+    function showToast(msg = "تم التنفيذ بنجاح! ✅") {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => t.style.display = "none", 2200);
+    }
+
+    if (sessionStorage.getItem("eslam_studio_ok") === "1") {
+      document.getElementById("admin-lock").style.display = "none";
+      document.getElementById("admin-panel").style.display = "block";
+    }
+
+    document.getElementById("admin-pass").addEventListener("keypress", e => {
+      if (e.key === "Enter") unlockAdmin();
+    });
+
+    function unlockAdmin() {
+      if (document.getElementById("admin-pass").value.trim() === ADMIN_PASSWORD) {
+        sessionStorage.setItem("eslam_studio_ok", "1");
+        document.getElementById("admin-lock").style.display = "none";
+        document.getElementById("admin-panel").style.display = "block";
+        renderDrafts();
+      } else {
+        document.getElementById("admin-err").textContent = "كلمة السر غير صحيحة!";
+      }
+    }
+
+    let selectedOccasion = "love";
+    const occasionPresets = {
+      love:      { primary: "#ff4d7d", bg: "#120618", effect: "hearts",   badge: "بحبك أوي 🤍",        sub: "رسالة من القلب ليكي إنتي وبس" },
+      mother:    { primary: "#f472b6", bg: "#1e0c18", effect: "petals",   badge: "ست الحبايب ونور البيت 🌷", sub: "ربنا يخليكي ليا ويديمك تاج فوق راسي" },
+      friend:    { primary: "#38bdf8", bg: "#091321", effect: "stars",    badge: "صحبة عمر وجدعنة 🤝",   sub: "لأخويا وصاحبي اللي في ضهري دايماً" },
+      wife:      { primary: "#fbbf24", bg: "#1c120c", effect: "glow",     badge: "شريكة العمر والروح 💍",  sub: "إلى أغلى إنسانة منوّرة حياتي كلها" },
+      birthday:  { primary: "#a855f7", bg: "#120824", effect: "confetti", badge: "كل سنة وإنت طيب/ة 🎉", sub: "يوم مميز وسنة جديدة مليانة فرح ونجاح" },
+      gratitude: { primary: "#34d399", bg: "#071a15", effect: "stars",    badge: "كلمة شكر من القلب 🌟", sub: "تقدير وامتنان لكل حاجة حلوة عملتها" }
+    };
+
+    function selectOccasion(key, el) {
+      selectedOccasion = key;
+      document.querySelectorAll(".theme-option").forEach(x => x.classList.remove("active"));
+      if (el) el.classList.add("active");
+      const p = occasionPresets[key];
+      if (p) {
+        document.getElementById("f-primary").value = p.primary;
+        document.getElementById("f-bg").value = p.bg;
+        document.getElementById("f-effect").value = p.effect;
+        document.getElementById("f-badge").value = p.badge;
+        document.getElementById("f-subtitle").value = p.sub;
+      }
+    }
+
+    let sectionOrder = ["counter", "letter", "cards", "notes", "gallery"];
+    const sectionNames = {
+      counter: "⏳ العداد الزمني",
+      letter: "💌 الرسالة الكبيرة",
+      cards: "🃏 الكروت اللي بتتقلب",
+      notes: "📝 الفقرات الإضافية",
+      gallery: "📸 معرض الصور"
+    };
+
+    function renderOrder() {
+      const box = document.getElementById("order-container");
+      box.innerHTML = "";
+      sectionOrder.forEach((key, idx) => {
+        box.innerHTML += `
+          <div class="order-item">
+            <span>${idx + 1}. ${sectionNames[key]}</span>
+            <div class="order-controls">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="moveSec(${idx}, -1)">⬆️</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="moveSec(${idx}, 1)">⬇️</button>
+            </div>
+          </div>`;
+      });
+    }
+
+    function moveSec(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= sectionOrder.length) return;
+      [sectionOrder[idx], sectionOrder[target]] = [sectionOrder[target], sectionOrder[idx]];
+      renderOrder();
+    }
+
+    function addTrack(title = "", url = "") {
+      const wrap = document.getElementById("tracks-container");
+      const div = document.createElement("div");
+      div.className = "dyn-item track-row";
+      div.innerHTML = `
+        <div class="dyn-top">
+          <span>أغنية / مقطع صوتي</span>
+          <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.dyn-item').remove()">حذف</button>
+        </div>
+        <input type="text" class="tr-t" placeholder="اسم الأغنية أو المقطع" value="${title.replace(/"/g, '&quot;')}" />
+        <input type="url" class="tr-u ltr-input" placeholder="https://files.catbox.moe/...mp3" value="${url.replace(/"/g, '&quot;')}" />
+      `;
+      wrap.appendChild(div);
+    }
+
+    function addCard(front = "", back = "") {
+      const wrap = document.getElementById("cards-container");
+      const div = document.createElement("div");
+      div.className = "dyn-item card-row";
+      div.innerHTML = `
+        <div class="dyn-top">
+          <span>كارت تفاعلي</span>
+          <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.dyn-item').remove()">حذف</button>
+        </div>
+        <input type="text" class="c-f" placeholder="عنوان الوجه الأمامي" value="${front.replace(/"/g, '&quot;')}" />
+        <textarea class="c-b" rows="2" placeholder="الكلام اللي يظهر لما يقلب الكارت">${back}</textarea>
+      `;
+      wrap.appendChild(div);
+    }
+
+    function addPhoto(url = "", cap = "") {
+      const wrap = document.getElementById("photos-container");
+      const div = document.createElement("div");
+      div.className = "dyn-item photo-row";
+      div.innerHTML = `
+        <div class="dyn-top">
+          <span>صورة ذكرى</span>
+          <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.dyn-item').remove()">حذف</button>
+        </div>
+        <input type="url" class="p-u ltr-input" placeholder="https://files.catbox.moe/..." value="${url.replace(/"/g, '&quot;')}" />
+        <input type="text" class="p-t" placeholder="تعليق تحت الصورة" value="${cap.replace(/"/g, '&quot;')}" />
+      `;
+      wrap.appendChild(div);
+    }
+
+    function addNote(title = "", body = "") {
+      const wrap = document.getElementById("notes-container");
+      const div = document.createElement("div");
+      div.className = "dyn-item note-row";
+      div.innerHTML = `
+        <div class="dyn-top">
+          <span>فقرة إضافية</span>
+          <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.dyn-item').remove()">حذف</button>
+        </div>
+        <input type="text" class="n-t" placeholder="عنوان الفقرة (اختياري)" value="${title.replace(/"/g, '&quot;')}" />
+        <textarea class="n-b" rows="3" placeholder="اكتب محتوى الفقرة...">${body}</textarea>
+      `;
+      wrap.appendChild(div);
+    }
+
+    function collectPayload() {
+      const tracks = Array.from(document.querySelectorAll(".track-row")).map((row, i) => ({
+        t: row.querySelector(".tr-t").value.trim() || `مقطع صوتي ${i + 1}`,
+        u: row.querySelector(".tr-u").value.trim()
+      })).filter(x => x.u);
+
+      const cards = Array.from(document.querySelectorAll(".card-row")).map(row => ({
+        f: row.querySelector(".c-f").value.trim(),
+        b: row.querySelector(".c-b").value.trim()
+      })).filter(x => x.f || x.b);
+
+      const photos = Array.from(document.querySelectorAll(".photo-row")).map(row => ({
+        u: row.querySelector(".p-u").value.trim(),
+        t: row.querySelector(".p-t").value.trim()
+      })).filter(x => x.u);
+
+      const notes = Array.from(document.querySelectorAll(".note-row")).map(row => ({
+        t: row.querySelector(".n-t").value.trim(),
+        b: row.querySelector(".n-b").value.trim()
+      })).filter(x => x.t || x.b);
+
+      return {
+        oc: selectedOccasion,
+        ly: document.getElementById("f-layout").value,
+        fn: document.getElementById("f-font").value,
+        rd: document.getElementById("f-radius").value,
+        pr: document.getElementById("f-primary").value,
+        bg: document.getElementById("f-bg").value,
+        ef: document.getElementById("f-effect").value,
+        dn: parseInt(document.getElementById("f-density").value, 10) || 36,
+        br: document.getElementById("f-burst").value,
+        n: document.getElementById("f-name").value.trim() || "حبيبي",
+        s: document.getElementById("f-sender").value.trim() || "إسلام",
+        p: document.getElementById("f-pass").value.trim() || "1234",
+        d: document.getElementById("f-date").value || "2025-09-21",
+        b: document.getElementById("f-badge").value.trim(),
+        sb: document.getElementById("f-subtitle").value.trim(),
+        l: document.getElementById("f-letter").value.trim(),
+        tr: tracks,
+        ord: [...sectionOrder],
+        c: cards,
+        g: photos,
+        nt: notes
+      };
+    }
+
+    function applyPayloadToForm(data) {
+      selectedOccasion = data.oc || "love";
+      document.querySelectorAll(".theme-option").forEach(el => {
+        el.classList.toggle("active", el.dataset.theme === selectedOccasion);
+      });
+      document.getElementById("f-layout").value = data.ly || "stack";
+      document.getElementById("f-font").value = data.fn || "Cairo";
+      document.getElementById("f-radius").value = data.rd || "24px";
+      document.getElementById("f-primary").value = data.pr || "#ff4d7d";
+      document.getElementById("f-bg").value = data.bg || "#120618";
+      document.getElementById("f-effect").value = data.ef || "hearts";
+      document.getElementById("f-density").value = data.dn || 36;
+      document.getElementById("density-val").textContent = data.dn || 36;
+      document.getElementById("f-burst").value = data.br || "yes";
+      document.getElementById("f-name").value = data.n || "";
+      document.getElementById("f-sender").value = data.s || "إسلام";
+      document.getElementById("f-pass").value = data.p || "";
+      document.getElementById("f-date").value = data.d || "2025-09-21";
+      document.getElementById("f-badge").value = data.b || "";
+      document.getElementById("f-subtitle").value = data.sb || "";
+      document.getElementById("f-letter").value = data.l || "";
+
+      if (Array.isArray(data.ord) && data.ord.length) {
+        sectionOrder = [...data.ord];
+      }
+      renderOrder();
+
+      document.getElementById("tracks-container").innerHTML = "";
+      (data.tr || []).forEach(t => addTrack(t.t, t.u));
+      if (!(data.tr || []).length) addTrack("الأغنية الرئيسية", "");
+
+      document.getElementById("cards-container").innerHTML = "";
+      (data.c || []).forEach(c => addCard(c.f, c.b));
+
+      document.getElementById("photos-container").innerHTML = "";
+      (data.g || []).forEach(g => addPhoto(g.u, g.t));
+
+      document.getElementById("notes-container").innerHTML = "";
+      (data.nt || []).forEach(n => addNote(n.t, n.b));
+    }
+
+    function resetBlank() {
+      applyPayloadToForm({
+        oc: "love", ly: "stack", fn: "Cairo", rd: "24px",
+        pr: "#ff4d7d", bg: "#120618", ef: "hearts", dn: 36, br: "yes",
+        n: "", s: "إسلام", p: "", d: "2025-09-21", b: "", sb: "", l: "",
+        tr: [{ t: "الأغنية الرئيسية", u: "" }],
+        ord: ["counter", "letter", "cards", "notes", "gallery"],
+        c: [{ f: "كارت أول 🤍", b: "" }],
+        g: [],
+        nt: []
+      });
+      showToast("تم تجهيز نموذج هدية جديدة 📄");
+    }
+
+    // المسودات
+    function getDrafts() {
+      try { return JSON.parse(localStorage.getItem(DRAFTS_KEY) || "[]"); }
+      catch (e) { return []; }
+    }
+
+    function saveDraft() {
+      const nameInput = document.getElementById("draft-name").value.trim();
+      const recipient = document.getElementById("f-name").value.trim() || "بدون اسم";
+      const title = nameInput || `هدية لـ ${recipient}`;
+      const drafts = getDrafts();
+      const payload = collectPayload();
+      const existingIdx = drafts.findIndex(x => x.title === title);
+      const item = { id: Date.now(), title, updated: new Date().toLocaleDateString("ar-EG"), payload };
+      if (existingIdx >= 0) drafts[existingIdx] = item;
+      else drafts.unshift(item);
+      localStorage.setItem(DRAFTS_KEY, JSON.stringify(drafts));
+      renderDrafts();
+      showToast(`تم حفظ المسودة "${title}" 💾`);
+    }
+
+    function loadDraft(id) {
+      const item = getDrafts().find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("draft-name").value = item.title;
+      applyPayloadToForm(item.payload);
+      showToast(`تم تحميل "${item.title}"`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteDraft(id) {
+      const next = getDrafts().filter(x => x.id !== id);
+      localStorage.setItem(DRAFTS_KEY, JSON.stringify(next));
+      renderDrafts();
+      showToast("تم حذف المسودة");
+    }
+
+    function renderDrafts() {
+      const box = document.getElementById("drafts-list");
+      const drafts = getDrafts();
+      if (!drafts.length) {
+        box.innerHTML = `<div style="font-size:0.8rem; color:var(--muted);">لا توجد مسودات محفوظة بعد.</div>`;
+        return;
+      }
+      box.innerHTML = drafts.map(d => `
+        <div class="draft-item">
+          <div>
+            <strong style="font-size:0.9rem;">${d.title}</strong>
+            <div style="font-size:0.74rem; color:var(--muted);">آخر تحديث: ${d.updated}</div>
+          </div>
+          <div class="order-controls">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadDraft(${d.id})">فتح للتعديل</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteDraft(${d.id})">حذف</button>
+          </div>
+        </div>`).join("");
+    }
+
+    renderOrder();
+    renderDrafts();
+    addTrack("الأغنية الرئيسية", "");
+    addCard("رسالة أولى 🤍", "اكتب هنا كلامك الخاص.");
+    addCard("رسالة تانية ✨", "اكتب هنا كلامك الخاص.");
+    addPhoto("", "ذكرى مميزة");
+
+    function encodeData(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    let finalUrl = "";
+
+    function generateGift() {
+      const payload = collectPayload();
+      const encoded = encodeData(payload);
+      const basePath = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+      finalUrl = basePath + "gift.html#" + encoded;
+
+      document.getElementById("generated-url").textContent = finalUrl;
+      document.getElementById("result-box").style.display = "block";
+      document.getElementById("result-box").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function copyGiftUrl() {
+      if (!finalUrl) return;
+      navigator.clipboard.writeText(finalUrl).then(() => showToast("تم نسخ الرابط بنجاح! ✅"));
+    }
+
+    function previewGift() {
+      if (finalUrl) window.open(finalUrl, "_blank");
+    }
+  </script>
+</body>
+</html>
