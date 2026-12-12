@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إسلام ❤️ ندوشتي — هدية خاصة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       THEME TOKENS & ROMANTIC DARK BURGUNDY / ROSE PALETTE
+       ===================================================================== */
+    :root {
+      --bg-deep: #14040a;
+      --card-bg: rgba(46, 10, 24, 0.78);
+      --card-border: rgba(244, 63, 94, 0.28);
+      --rose-uniform-start: #f43f5e;
+      --rose-uniform-end: #e11d48;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top center, #3b0a1d 0%, #1a040d 50%, #0d0206 100%);
+      color: #fff1f5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-serif-ar {
+      font-family: 'Amiri', serif;
+    }
+
+    /* Translucent romantic glass card */
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Uniform rose gradient for all flip cards to prevent color mismatch */
+    .uniform-rose-card {
+      background: linear-gradient(145deg, var(--rose-uniform-start) 0%, var(--rose-uniform-end) 100%);
+      border: 1px solid rgba(255, 228, 230, 0.25);
+    }
+
+    /* Hardware-composited button stability without jitter */
+    .btn-stable {
+      transform: translate3d(0, 0, 0);
+      transition: background-color 0.25s ease, opacity 0.25s ease, border-color 0.25s ease;
+    }
+    .btn-stable:active {
+      opacity: 0.9;
+    }
+
+    /* Slow, smooth romantic accordion reveal for letters */
+    .romantic-reveal-wrapper {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+    }
+    .romantic-reveal-wrapper.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .romantic-reveal-inner {
+      overflow: hidden;
+    }
+
+    /* Animated audio equalizer bars */
+    @keyframes eqPulse {
+      0%, 100% { height: 28%; }
+      50% { height: 95%; }
+    }
+    .eq-bar {
+      animation: eqPulse 0.85s ease-in-out infinite;
+    }
+    .eq-paused .eq-bar {
+      animation-play-state: paused;
+      height: 26% !important;
+    }
+
+    /* Smooth 3D card flip transition */
+    .flip-card-inner {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Background canvas for gentle falling and rising hearts */
+    #fallingHeartsCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Soft bottom-anchored toast note */
+    .bottom-toast {
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="relative pb-28">
+
+  <!-- Gentle Falling & Rising Hearts Canvas -->
+  <canvas id="fallingHeartsCanvas"></canvas>
+
+  <!-- =====================================================================
+       COMPACT FLOATING SIDE AUDIO PLAYER (Full Catbox Track)
+       ===================================================================== -->
+  <div id="sideAudioPill" class="fixed top-24 left-3 z-40 hidden">
+    <button
+      type="button"
+      onclick="toggleMusicPlayback()"
+      title="تشغيل / إيقاف الأغنية"
+      class="btn-stable flex items-center gap-2 rounded-full border border-rose-400/40 bg-[#2a0714]/90 px-3 py-2 text-xs font-extrabold text-rose-100 shadow-xl backdrop-blur-md hover:border-rose-300"
+    >
+      <span id="sideAudioIcon" class="flex h-6 w-6 items-center justify-center rounded-full bg-rose-500 text-[11px] text-white">▶️</span>
+      <div class="text-right leading-tight">
+        <div class="text-[10px] font-extrabold text-white">أغنيتنا 🎶</div>
+        <div id="sideAudioTime" dir="ltr" class="text-[9px] font-semibold text-rose-300">0:00</div>
+      </div>
+      <div id="equalizerBars" class="eq-paused flex h-4 items-end gap-0.5 pr-0.5">
+        <span class="eq-bar w-0.5 rounded-full bg-rose-400" style="animation-delay:0s"></span>
+        <span class="eq-bar w-0.5 rounded-full bg-pink-300" style="animation-delay:0.2s"></span>
+        <span class="eq-bar w-0.5 rounded-full bg-amber-300" style="animation-delay:0.35s"></span>
+      </div>
+    </button>
+
+    <!-- Full Catbox MP3 track with dynamic metadata duration -->
+    <audio
+      id="giftAudioPlayer"
+      preload="auto"
+      src="https://files.catbox.moe/p9dtd9.mp3"
+    ></audio>
+  </div>
+
+  <!-- =====================================================================
+       1. PASSWORD LOCK GATE (Secret Passcode: 1/1, Hidden Upfront)
+       ===================================================================== -->
+  <section id="passwordGateScreen" class="relative z-20 flex min-h-screen items-center justify-center px-4 py-8">
+    <div class="glass-card w-full max-w-md rounded-[2.2rem] p-7 text-center sm:p-8">
+      <!-- Medallion -->
+      <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-rose-400 to-rose-600 shadow-lg shadow-rose-600/35">
+        <span class="text-3xl text-white">🤍</span>
+      </div>
+
+      <div class="mb-3 inline-flex items-center gap-1.5 rounded-full border border-rose-400/30 bg-rose-500/15 px-3.5 py-1 text-xs font-bold text-rose-200">
+        <span>هدية خاصة جداً</span>
+        <span>💌</span>
+      </div>
+
+      <h1 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+        إسلام <span class="text-rose-400">❤️</span> ندوشتي
+      </h1>
+
+      <p class="mt-2.5 text-xs leading-relaxed text-rose-200/85 sm:text-sm">
+        المكان ده مقفول بكلمة سر خاصة بينا إحنا وبس..
+        <br />
+        اكتبي تاريخنا المميز عشان تفتحي هديتك
+      </p>
+
+      <form id="unlockForm" class="mt-6 space-y-3.5" onsubmit="handlePasswordSubmit(event)">
+        <input
+          id="passcodeInput"
+          type="text"
+          dir="ltr"
+          autocomplete="off"
+          placeholder="اكتبي كلمة السر"
+          class="w-full rounded-2xl border border-rose-400/35 bg-black/40 px-4 py-3.5 text-center text-base font-extrabold text-white placeholder-rose-300/45 outline-none focus:border-rose-400"
+        />
+
+        <div id="passcodeErrorMsg" class="hidden rounded-xl border border-rose-500/40 bg-rose-950/70 py-2 text-xs font-bold text-rose-200">
+          كلمة السر مش مطابقة.. جربي تاني يا ندوشتي ❤️
+        </div>
+
+        <button
+          type="submit"
+          class="btn-stable w-full rounded-2xl bg-gradient-to-l from-rose-500 via-pink-500 to-rose-600 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-rose-600/30 hover:opacity-95"
+        >
+          افتحي هديتك ❤️
+        </button>
+      </form>
+
+      <div class="mt-4">
+        <button
+          type="button"
+          onclick="togglePasswordHint()"
+          class="btn-stable text-xs font-bold text-rose-300/80 underline decoration-rose-400/50 underline-offset-4 hover:text-rose-200"
+        >
+          نسيتي كلمة السر؟
+        </button>
+        <div id="passwordHintBox" class="mt-2.5 hidden rounded-xl border border-rose-400/25 bg-rose-950/50 px-3 py-2 text-xs font-bold text-rose-200">
+          تاريخنا المميز يا ندوشتي ❤️
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. MAIN GIFT EXPERIENCE (REVEALED AFTER UNLOCKING)
+       ===================================================================== -->
+  <main id="giftMainContent" class="relative z-10 mx-auto hidden max-w-lg space-y-5 px-4 pt-6">
+
+    <!-- Couple Header -->
+    <section class="glass-card rounded-[2rem] p-6 text-center">
+      <div class="mb-2 inline-block rounded-full border border-rose-400/30 bg-rose-500/15 px-3.5 py-1 text-[11px] font-bold text-rose-200">
+        أجمل قصة حب في الدنيا
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-white sm:text-3xl">
+        إسلام <span class="text-rose-400">&amp;</span> ندوشتي
+      </h2>
+      <p class="mt-1.5 text-xs font-semibold text-rose-200/85">
+        كل لحظة معاكي هي بداية جديدة لحياة أحلى 👩‍❤️‍👨
+      </p>
+    </section>
+
+    <!-- Live Counter Card (Starting 24 / 10 / 2026) -->
+    <section class="glass-card rounded-[2rem] p-5 text-center sm:p-6">
+      <div class="text-xs font-bold text-rose-300">
+        بداية حكايتنا: <span dir="ltr" class="font-extrabold text-white">24 / 10 / 2026</span>
+      </div>
+      <h3 class="mt-1 text-xl font-extrabold text-white">
+        بقالنا مع بعض <span class="text-rose-400">❤️</span>
+      </h3>
+
+      <div class="mt-4 grid grid-cols-4 gap-2" dir="ltr">
+        <div class="rounded-2xl border border-rose-400/25 bg-black/40 py-3">
+          <div id="cntDays" class="text-xl font-extrabold text-white sm:text-2xl">0</div>
+          <div class="mt-0.5 text-[11px] font-bold text-rose-300">يوم</div>
+        </div>
+        <div class="rounded-2xl border border-rose-400/25 bg-black/40 py-3">
+          <div id="cntHours" class="text-xl font-extrabold text-white sm:text-2xl">00</div>
+          <div class="mt-0.5 text-[11px] font-bold text-rose-300">ساعة</div>
+        </div>
+        <div class="rounded-2xl border border-rose-400/25 bg-black/40 py-3">
+          <div id="cntMinutes" class="text-xl font-extrabold text-white sm:text-2xl">00</div>
+          <div class="mt-0.5 text-[11px] font-bold text-rose-300">دقيقة</div>
+        </div>
+        <div class="rounded-2xl border border-rose-400/25 bg-black/40 py-3">
+          <div id="cntSeconds" class="text-xl font-extrabold text-amber-300 sm:text-2xl">00</div>
+          <div class="mt-0.5 text-[11px] font-bold text-rose-300">ثانية</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Heartfelt Letter to ندوشتي (Slow Romantic Opening) -->
+    <section class="glass-card rounded-[2rem] p-5 text-center sm:p-6">
+      <button
+        type="button"
+        onclick="toggleHeartLetter()"
+        class="btn-stable mx-auto flex flex-col items-center"
+      >
+        <div class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-amber-300/60 bg-gradient-to-br from-rose-500 to-rose-700 text-2xl shadow-lg shadow-rose-600/30">
+          💛
+        </div>
+        <h3 class="mt-3 text-lg font-extrabold text-white">
+          رسالة من قلبي ليكي يا ندوشتي 💌
+        </h3>
+        <span id="letterToggleHint" class="mt-1 text-xs font-bold text-amber-300">
+          اضغطي على الختم الأحمر لفتح الرسالة ✨
+        </span>
+      </button>
+
+      <div id="heartLetterWrapper" class="romantic-reveal-wrapper">
+        <div class="romantic-reveal-inner">
+          <div class="mt-4 rounded-2xl border border-rose-400/30 bg-[#1a060f]/90 p-5 text-right shadow-inner">
+            <div class="mb-3 flex items-center justify-between border-b border-rose-400/20 pb-2">
+              <span class="text-xs font-extrabold text-rose-300">إلى: أجمل بنوتة في الدنيا 👑</span>
+              <span class="text-xs text-rose-400">❤️</span>
+            </div>
+
+            <p class="font-serif-ar text-lg leading-loose text-rose-50">
+              كلها كام يوم وداخل السنة الجديدة وأنا معايا أجمل وأحن بنوتة في الدنيا كلها.
+              عاوز أقولك إنك أحلى حاجة حصلتلي في حياتي، إنتي عوضي وكل حياتي بجد.
+              أنا بحبك أوي أوي يابنتي بجد بختي بيكي، يعني إنك معايا كده وتحبيني كل الحب ده، إنتي نعمة كبيرة أوي من عند ربنا.
+              إنتي أجمل هدية وأجمل بنوتة في الدنيا كلها، ربنا يعلم أنا بحبك إزاي بجد، إنتي أخدتي كل الحب اللي في الدنيا كله ليكي لوحدك.
+              إنتي عندي بالدنيا كلها، إنتي غيرتي حياتي كلها ونورتيها، خليتيني دايماً مبسوط من غير ما تعملي حاجة بجد، وجودك في حياتي مخليني أسعد إنسان في الدنيا دي ومش عاوز أي حاجة غيرك.
+              بجد إنتي خليتي قلبي دايماً مبسوط بسببك، إنتي ربنا يديمك ليا نور عيني وربنا ما يحرمني منك أبداً يا أغلى الناس.
+              عاوز أقولك إني بجد بعشقك وبعشق كل حاجة معاكي، ربنا يديمك في حياتي يا رب وتفضلي دايماً جنبي كده.
+              وأنا قد وعدي ليكي ياعيوني، وعمري في يوم ما أندم على حبك ولا هتخلى عنك لحظة يا عمري، وهعيش معاك العمر كله وعمري ما أتخلى عنك لحظة يا عمري.
+              إني بحبك أوي وهفضل أحبك العمر كله يا أجمل وأحن بنوتة في الدنيا كلها 🥺🫂❤️❤️❤️❤️🥺
+            </p>
+
+            <div class="mt-4 flex items-center justify-between border-t border-rose-400/20 pt-3 text-xs font-extrabold">
+              <span class="text-rose-300">حبيبك للأبد إسلام ❤️</span>
+              <span dir="ltr" class="text-amber-300">24/10/2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Memories Album (All 4 Catbox Photos, Clean Rendering) -->
+    <section class="glass-card rounded-[2rem] p-5 sm:p-6">
+      <div class="mb-4 text-center">
+        <h3 class="text-lg font-extrabold text-white">أجمل ذكرياتنا سوا 📸</h3>
+        <p class="mt-1 text-[11px] text-rose-200/75">
+          كل صورة بينا بتحكي حكاية حب عمرها ما بتخلص ❤️
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Memory 1 -->
+        <div class="overflow-hidden rounded-2xl border border-rose-400/25 bg-white p-2.5 text-center shadow-lg">
+          <div class="relative h-72 w-full overflow-hidden rounded-xl bg-rose-950/20">
+            <img
+              src="https://files.catbox.moe/06lavi.jpeg"
+              alt="أمان قلبي وروحي"
+              loading="eager"
+              decoding="async"
+              onerror="this.style.opacity='0'"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="pt-2.5 pb-1 text-sm font-extrabold text-rose-950">
+            أمان قلبي وروحي 🥰
+          </div>
+        </div>
+
+        <!-- Memory 2 -->
+        <div class="overflow-hidden rounded-2xl border border-rose-400/25 bg-white p-2.5 text-center shadow-lg">
+          <div class="relative h-72 w-full overflow-hidden rounded-xl bg-rose-950/20">
+            <img
+              src="https://files.catbox.moe/0eou9y.jpeg"
+              alt="ضحكتك بالدنيا كلها"
+              loading="eager"
+              decoding="async"
+              onerror="this.style.opacity='0'"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="pt-2.5 pb-1 text-sm font-extrabold text-rose-950">
+            ضحكتك بالدنيا كلها 💕
+          </div>
+        </div>
+
+        <!-- Memory 3 -->
+        <div class="overflow-hidden rounded-2xl border border-rose-400/25 bg-white p-2.5 text-center shadow-lg">
+          <div class="relative h-72 w-full overflow-hidden rounded-xl bg-rose-950/20">
+            <img
+              src="https://files.catbox.moe/gxrgk4.jpeg"
+              alt="أحلى أيام عمري معاكي"
+              loading="eager"
+              decoding="async"
+              onerror="this.style.opacity='0'"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="pt-2.5 pb-1 text-sm font-extrabold text-rose-950">
+            أحلى أيام عمري معاكي 🌹✨
+          </div>
+        </div>
+
+        <!-- Memory 4 -->
+        <div class="overflow-hidden rounded-2xl border border-rose-400/25 bg-white p-2.5 text-center shadow-lg">
+          <div class="relative h-72 w-full overflow-hidden rounded-xl bg-rose-950/20">
+            <img
+              src="https://files.catbox.moe/e9zw0b.jpeg"
+              alt="إيد بإيد طول العمر"
+              loading="eager"
+              decoding="async"
+              onerror="this.style.opacity='0'"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="pt-2.5 pb-1 text-sm font-extrabold text-rose-950">
+            إيد بإيد طول العمر 💍❤️
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hidden Healing & Marriage Reassurance Message -->
+    <section class="glass-card rounded-[2rem] p-5 text-center sm:p-6">
+      <button
+        type="button"
+        onclick="toggleHiddenPromiseLetter()"
+        class="btn-stable w-full rounded-2xl border border-rose-400/35 bg-rose-950/65 p-4 text-center hover:border-rose-300/60"
+      >
+        <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-rose-500/25 text-2xl">
+          🫂
+        </div>
+        <h3 class="text-base font-extrabold text-white">
+          رسالة مخفية لقلبك يا ندوشتي 💌
+        </h3>
+        <p id="hiddenPromiseHint" class="mt-1 text-xs font-bold text-rose-300">
+          اضغطي هنا عشان تفتحي الكلام المستخبي ليكي ✨
+        </p>
+      </button>
+
+      <div id="hiddenPromiseWrapper" class="romantic-reveal-wrapper">
+        <div class="romantic-reveal-inner">
+          <div class="mt-4 rounded-2xl border border-rose-400/30 bg-[#1c0610]/95 p-5 text-right shadow-inner">
+            <div class="mb-2.5 flex items-center justify-between border-b border-rose-400/20 pb-2">
+              <span class="text-xs font-extrabold text-amber-300">كلام من قلبي لقلبك 🤍</span>
+              <span class="text-xs text-rose-300">إسلام &amp; ندوشتي</span>
+            </div>
+
+            <p class="font-serif-ar text-lg leading-loose text-rose-50">
+              يا روح قلبي، عاوزك تطمني على الآخر وما تشيليش هم أي تعب بتعدي بيه دلوقتي..
+              فترة وهتعدي على خير وهتخفي وتقومي بالسلامة وترجعي بخير وأحسن وأقوى من الأول، وضحكتك الحلوة هتنور دنيتي من تاني.
+              أنا جنبك في كل لحظة، في تعبك قبل فرحك، ومش هسيب إيدك أبداً.
+              بكرة نفرح سوا، وربنا يجمعنا في بيت واحد ونتجوز ونحقق كل اللي بنحلم بيه، ومفيش أي حاجة في الدنيا دي كلها هتمنعنا إننا نكون مع بعض أو تفرقنا.
+              إنتي نصيبي وقدري الحلو، وهنفضل مع بعض العمر كله لحد آخر نفس فيا 💍❤️🫂
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Uniform Rose-Toned Interactive Flip Cards -->
+    <section class="glass-card rounded-[2rem] p-5 sm:p-6">
+      <div class="mb-4 text-center">
+        <h3 class="text-lg font-extrabold text-white">كروت من قلبي ليكي ✨</h3>
+        <p class="mt-0.5 text-[11px] text-rose-200/75">اضغطي على كل كارت عشان يتقلب</p>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Card 1 -->
+        <div onclick="this.querySelector('.flip-card-inner').classList.toggle('flip-card-flipped')" class="h-36 cursor-pointer" style="perspective: 1000px;">
+          <div class="flip-card-inner relative h-full w-full">
+            <div class="flip-face absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-rose-400/30 bg-rose-950/60 p-4 text-center">
+              <span class="text-2xl">💖</span>
+              <div class="mt-1 text-base font-extrabold text-white">السبب الأول</div>
+              <div class="mt-0.5 text-[11px] text-rose-300">اضغطي هنا ✨</div>
+            </div>
+            <div class="flip-face flip-back uniform-rose-card absolute inset-0 flex items-center justify-center rounded-2xl p-4 text-center shadow-lg">
+              <p class="text-sm font-extrabold leading-relaxed text-white">
+                لأنك عوض ربنا الجميل ليا، ووجودك لوحده بيخليني أسعد إنسان في الدنيا ❤️😘
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div onclick="this.querySelector('.flip-card-inner').classList.toggle('flip-card-flipped')" class="h-36 cursor-pointer" style="perspective: 1000px;">
+          <div class="flip-card-inner relative h-full w-full">
+            <div class="flip-face absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-rose-400/30 bg-rose-950/60 p-4 text-center">
+              <span class="text-2xl">☀️</span>
+              <div class="mt-1 text-base font-extrabold text-white">السبب الثاني</div>
+              <div class="mt-0.5 text-[11px] text-rose-300">اضغطي هنا ✨</div>
+            </div>
+            <div class="flip-face flip-back uniform-rose-card absolute inset-0 flex items-center justify-center rounded-2xl p-4 text-center shadow-lg">
+              <p class="text-sm font-extrabold leading-relaxed text-white">
+                لأن حنيتك وطيبة قلبك مفيش زيهم في الدنيا، ونورتي حياتي كلها بنورك ❣️
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div onclick="this.querySelector('.flip-card-inner').classList.toggle('flip-card-flipped')" class="h-36 cursor-pointer" style="perspective: 1000px;">
+          <div class="flip-card-inner relative h-full w-full">
+            <div class="flip-face absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-rose-400/30 bg-rose-950/60 p-4 text-center">
+              <span class="text-2xl">👑</span>
+              <div class="mt-1 text-base font-extrabold text-white">السبب الثالث</div>
+              <div class="mt-0.5 text-[11px] text-rose-300">اضغطي هنا ✨</div>
+            </div>
+            <div class="flip-face flip-back uniform-rose-card absolute inset-0 flex items-center justify-center rounded-2xl p-4 text-center shadow-lg">
+              <p class="text-sm font-extrabold leading-relaxed text-white">
+                لأنك بنوتي وحبيبتي وكل دنيتي، ومش عاوز أي حاجة من الدنيا غيرك إنتي وبس 💖
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Promise (Uniform rose-pink card) -->
+        <div onclick="this.querySelector('.flip-card-inner').classList.toggle('flip-card-flipped')" class="h-36 cursor-pointer" style="perspective: 1000px;">
+          <div class="flip-card-inner relative h-full w-full">
+            <div class="flip-face absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-rose-400/30 bg-rose-950/60 p-4 text-center">
+              <span class="text-2xl">♾️</span>
+              <div class="mt-1 text-base font-extrabold text-white">وعدي ليكي</div>
+              <div class="mt-0.5 text-[11px] text-rose-300">اضغطي هنا ✨</div>
+            </div>
+            <div class="flip-face flip-back uniform-rose-card absolute inset-0 flex items-center justify-center rounded-2xl p-4 text-center shadow-lg">
+              <p class="text-sm font-extrabold leading-relaxed text-white">
+                هفضل قد وعدي ليكي وبحبك العمر كله، وعمري ما أتخلى عنك لحظة يا عمري ❣️🫂
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="mt-5 text-center text-xs font-bold text-rose-200/80">
+        صُنع بكل حب من إسلام إلى ندوشتي ❤️ • 2026 - للأبد
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       BOTTOM HEART SENDER & SOFT SLOW BOTTOM TOAST NOTES
+       ===================================================================== -->
+  <div id="floatingHeartBar" class="fixed bottom-4 left-1/2 z-30 hidden w-full max-w-md -translate-x-1/2 px-4 text-center">
+    <div
+      id="toastNotice"
+      class="bottom-toast pointer-events-none mx-auto mb-2.5 inline-block translate-y-2 opacity-0"
+    >
+      <div
+        id="toastNoticeText"
+        class="rounded-full border border-rose-400/40 bg-[#260713]/95 px-4 py-1.5 text-xs font-extrabold text-rose-100 shadow-lg backdrop-blur-md"
+      >
+        إسلام بيعشقك يا ندوشتي ❣️😍
+      </div>
+    </div>
+
+    <div class="flex justify-center">
+      <button
+        type="button"
+        onclick="sendHeartToEslam()"
+        class="btn-stable flex items-center gap-2.5 rounded-full border border-rose-300/40 bg-gradient-to-l from-rose-500 via-pink-500 to-rose-600 px-6 py-3 text-sm font-extrabold text-white shadow-2xl shadow-rose-600/50"
+      >
+        <span id="heartCounterBadge" class="flex h-6 min-w-[24px] items-center justify-center rounded-full bg-white px-1.5 text-xs font-extrabold text-rose-600">0</span>
+        <span>ابعتي قلب لإسلام ❤️</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PASSWORD GATE LOGIC ("1/1")
+    // =========================================================================
+    const SECRET_PASSCODE = '1/1';
+
+    function handlePasswordSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('passcodeInput');
+      const errBox = document.getElementById('passcodeErrorMsg');
+      const val = (input.value || '').trim();
+
+      if (val === SECRET_PASSCODE) {
+        errBox.classList.add('hidden');
+        document.getElementById('passwordGateScreen').classList.add('hidden');
+        document.getElementById('giftMainContent').classList.remove('hidden');
+        document.getElementById('floatingHeartBar').classList.remove('hidden');
+        document.getElementById('sideAudioPill').classList.remove('hidden');
+        showLoveToast('نورتي دنيتي يا ندوشتي ❤️');
+        tryAutoPlayAudio();
+      } else {
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    function togglePasswordHint() {
+      document.getElementById('passwordHintBox').classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // 2. LIVE MEMORY COUNTER (START DATE: 24 / 10 / 2026)
+    // =========================================================================
+    const START_DATE_MS = new Date('2026-10-24T00:00:00').getTime();
+
+    function updateLiveMemoryCounter() {
+      const now = Date.now();
+      const diff = Math.abs(now - START_DATE_MS);
+
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff / 3600000) % 24);
+      const minutes = Math.floor((diff / 60000) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cntDays').textContent = days;
+      document.getElementById('cntHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cntMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cntSeconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    // =========================================================================
+    // 3. SIDE AUDIO PLAYER WITH DYNAMIC DURATION READING
+    // =========================================================================
+    function formatTrackTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function refreshAudioTimeDisplay() {
+      const audio = document.getElementById('giftAudioPlayer');
+      const timeLabel = document.getElementById('sideAudioTime');
+      if (!audio || !timeLabel) return;
+      const cur = formatTrackTime(audio.currentTime);
+      const dur = isFinite(audio.duration) && audio.duration > 0 ? formatTrackTime(audio.duration) : '';
+      timeLabel.textContent = dur ? `${cur} / ${dur}` : cur;
+    }
+
+    function tryAutoPlayAudio() {
+      const audio = document.getElementById('giftAudioPlayer');
+      if (!audio) return;
+      audio.play().then(() => {
+        setAudioUiPlaying(true);
+      }).catch(() => {
+        setAudioUiPlaying(false);
+      });
+    }
+
+    function toggleMusicPlayback() {
+      const audio = document.getElementById('giftAudioPlayer');
+      if (!audio) return;
+      if (audio.paused) {
+        audio.play().then(() => setAudioUiPlaying(true)).catch(() => {});
+      } else {
+        audio.pause();
+        setAudioUiPlaying(false);
+      }
+    }
+
+    function setAudioUiPlaying(isPlaying) {
+      const icon = document.getElementById('sideAudioIcon');
+      const eq = document.getElementById('equalizerBars');
+      if (isPlaying) {
+        icon.textContent = '⏸️';
+        eq.classList.remove('eq-paused');
+      } else {
+        icon.textContent = '▶️';
+        eq.classList.add('eq-paused');
+      }
+    }
+
+    // =========================================================================
+    // 4. ROMANTIC SLOW REVEAL FOR MAIN LETTER & HIDDEN REASSURANCE MESSAGE
+    // =========================================================================
+    function toggleHeartLetter() {
+      const wrapper = document.getElementById('heartLetterWrapper');
+      const hint = document.getElementById('letterToggleHint');
+      const isOpen = wrapper.classList.toggle('is-open');
+      hint.textContent = isOpen
+        ? 'اضغطي لإغلاق الرسالة 💌'
+        : 'اضغطي على الختم الأحمر لفتح الرسالة ✨';
+    }
+
+    function toggleHiddenPromiseLetter() {
+      const wrapper = document.getElementById('hiddenPromiseWrapper');
+      const hint = document.getElementById('hiddenPromiseHint');
+      const isOpen = wrapper.classList.toggle('is-open');
+      hint.textContent = isOpen
+        ? 'اضغطي لإخفاء الرسالة 🤍'
+        : 'اضغطي هنا عشان تفتحي الكلام المستخبي ليكي ✨';
+    }
+
+    // =========================================================================
+    // 5. BOTTOM HEART SENDER & SOFT SLOW BOTTOM TOAST NOTES
+    // =========================================================================
+    let sentHearts = 0;
+    const SWEET_NOTES = [
+      'إسلام بيعشقك يا ندوشتي ❣️😍',
+      'ربنا يخليكي ليا يا أجمل بنوتة في الدنيا 👑❤️',
+      'وصل قلبك لإسلام يا أحلى ندوشتي 🥰',
+      'هتخفي وتقومي بالسلامة يا روح قلبي 🫂💖',
+      'بكرة نتجوز ونفضل مع بعض العمر كله 💍❤️'
+    ];
+
+    function sendHeartToEslam() {
+      sentHearts += 1;
+      document.getElementById('heartCounterBadge').textContent = sentHearts;
+      const note = SWEET_NOTES[(sentHearts - 1) % SWEET_NOTES.length];
+      showLoveToast(note);
+      spawnBurstHearts(7);
+    }
+
+    function showLoveToast(text) {
+      const toast = document.getElementById('toastNotice');
+      const label = document.getElementById('toastNoticeText');
+      label.textContent = text;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(window._loveToastTimer);
+      window._loveToastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 6. GENTLE FALLING & RISING HEARTS CANVAS ANIMATION
+    // =========================================================================
+    const heartsPool = [];
+    const HEART_GLYPHS = ['❤️', '💖', '💕', '❣️'];
+
+    function spawnBurstHearts(count) {
+      const w = window.innerWidth;
+      for (let i = 0; i < count; i++) {
+        heartsPool.push({
+          x: w * 0.3 + Math.random() * (w * 0.4),
+          y: window.innerHeight - 65,
+          vy: -(1.2 + Math.random() * 1.5),
+          vx: (Math.random() - 0.5) * 1.1,
+          size: 15 + Math.random() * 8,
+          alpha: 1,
+          glyph: HEART_GLYPHS[i % HEART_GLYPHS.length],
+          burst: true
+        });
+      }
+    }
+
+    function initFallingHearts() {
+      const canvas = document.getElementById('fallingHeartsCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const resize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      for (let i = 0; i < 16; i++) {
+        heartsPool.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vy: 0.45 + Math.random() * 0.65,
+          vx: (Math.random() - 0.5) * 0.35,
+          size: 12 + Math.random() * 8,
+          alpha: 0.28 + Math.random() * 0.25,
+          glyph: HEART_GLYPHS[i % HEART_GLYPHS.length],
+          burst: false
+        });
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = heartsPool.length - 1; i >= 0; i--) {
+          const h = heartsPool[i];
+          h.x += h.vx;
+          h.y += h.vy;
+
+          if (h.burst) {
+            h.alpha -= 0.012;
+            if (h.alpha <= 0) {
+              heartsPool.splice(i, 1);
+              continue;
+            }
+          } else if (h.y > canvas.height + 24) {
+            h.y = -20;
+            h.x = Math.random() * canvas.width;
+          }
+
+          ctx.globalAlpha = Math.max(0, h.alpha);
+          ctx.font = `${h.size}px sans-serif`;
+          ctx.fillText(h.glyph, h.x, h.y);
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(loop);
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    // Boot initialization
+    window.addEventListener('DOMContentLoaded', () => {
+      updateLiveMemoryCounter();
+      setInterval(updateLiveMemoryCounter, 1000);
+      initFallingHearts();
+
+      const audio = document.getElementById('giftAudioPlayer');
+      if (audio) {
+        audio.addEventListener('loadedmetadata', refreshAudioTimeDisplay);
+        audio.addEventListener('durationchange', refreshAudioTimeDisplay);
+        audio.addEventListener('timeupdate', refreshAudioTimeDisplay);
+        audio.addEventListener('play', () => setAudioUiPlaying(true));
+        audio.addEventListener('pause', () => setAudioUiPlaying(false));
+      }
+    });
+  </script>
+</body>
+</html>
