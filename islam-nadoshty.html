@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إسلام &amp; ندوشتي — 24 / 10 / 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #14050b;
+      --bg-mid: #260915;
+      --card-bg: rgba(42, 10, 23, 0.88);
+      --card-border: rgba(255, 118, 162, 0.22);
+      --rose-main: #ff4f8b;
+      --rose-soft: #ff85b0;
+      --text-main: #fff5f8;
+      --text-muted: #e6b8c8;
+      --flip-front: linear-gradient(145deg, #ff5892 0%, #e03472 100%);
+      --flip-back: linear-gradient(145deg, #ff699e 0%, #d92d6b 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #360c1e 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding-bottom: 110px;
+    }
+
+    .ambient-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .falling-heart {
+      position: absolute;
+      top: -40px;
+      color: rgba(255, 105, 158, 0.36);
+      animation: fallDown linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fallDown {
+      0% {
+        transform: translateY(-40px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.7;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(108vh) translateX(22px) rotate(24deg);
+        opacity: 0;
+      }
+    }
+
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #3a0d20 0%, #1d0610 55%, #110309 100%);
+      transition: opacity 0.75s ease, transform 0.75s ease, visibility 0.75s ease;
+    }
+
+    .lock-screen.unlocked {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 410px;
+      background: rgba(45, 10, 24, 0.92);
+      border: 1px solid rgba(255, 128, 171, 0.25);
+      border-radius: 28px;
+      padding: 32px 24px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 79, 139, 0.14);
+      backdrop-filter: blur(12px);
+    }
+
+    .lock-badge-circle {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ff6399, #d92b69);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      box-shadow: 0 10px 28px rgba(255, 79, 139, 0.4);
+    }
+
+    .lock-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rose-soft);
+      background: rgba(255, 79, 139, 0.14);
+      border: 1px solid rgba(255, 133, 176, 0.25);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .lock-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .lock-subtitle {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 133, 176, 0.32);
+      background: rgba(22, 4, 12, 0.85);
+      color: #ffffff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pass-input::placeholder {
+      color: rgba(255, 214, 229, 0.65);
+      font-weight: 600;
+      font-size: 14.5px;
+    }
+
+    .pass-input:focus {
+      border-color: var(--rose-main);
+      box-shadow: 0 0 0 3px rgba(255, 79, 139, 0.22);
+    }
+
+    .unlock-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff5b94 0%, #df2e6d 100%);
+      color: #ffffff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(255, 79, 139, 0.36);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .unlock-btn:active {
+      transform: scale(0.98);
+    }
+
+    .lock-error {
+      min-height: 22px;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ff9ab8;
+    }
+
+    .forgot-btn {
+      margin-top: 6px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .hint-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 79, 139, 0.12);
+      border: 1px dashed rgba(255, 133, 176, 0.35);
+      font-size: 13px;
+      color: #ffd6e5;
+      display: none;
+    }
+
+    .hint-box.visible {
+      display: block;
+    }
+
+    .side-audio-widget {
+      position: fixed;
+      top: 96px;
+      left: 10px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px 6px 7px;
+      border-radius: 999px;
+      background: rgba(46, 9, 25, 0.92);
+      border: 1px solid rgba(255, 130, 173, 0.34);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+      max-width: 176px;
+    }
+
+    .side-play-btn {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #ff5b94, #dc2c6b);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .side-audio-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      min-width: 0;
+    }
+
+    .side-audio-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .side-audio-time {
+      font-size: 10px;
+      color: var(--rose-soft);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      margin-right: 2px;
+    }
+
+    .eq-bar {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--rose-soft);
+      transition: height 0.2s ease;
+    }
+
+    .side-audio-widget.playing .eq-bar:nth-child(1) {
+      animation: eqAnim 0.75s ease-in-out infinite;
+    }
+    .side-audio-widget.playing .eq-bar:nth-child(2) {
+      animation: eqAnim 0.55s ease-in-out infinite 0.15s;
+    }
+    .side-audio-widget.playing .eq-bar:nth-child(3) {
+      animation: eqAnim 0.68s ease-in-out infinite 0.3s;
+    }
+
+    @keyframes eqAnim {
+      0%, 100% { height: 3px; }
+      50% { height: 12px; }
+    }
+
+    .gift-container {
+      position: relative;
+      z-index: 5;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 26px 16px 32px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .gift-container.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-box {
+      text-align: center;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 28px 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+    }
+
+    .hero-couple {
+      font-size: 27px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .hero-quote {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    .audio-status-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #ffb8d0;
+      min-height: 18px;
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: 22px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .counter-box {
+      background: rgba(24, 5, 13, 0.78);
+      border: 1px solid rgba(255, 133, 176, 0.22);
+      border-radius: 18px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .counter-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--rose-soft);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .counter-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .counter-date-caption {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--rose-soft);
+      font-weight: 700;
+    }
+
+    .letter-trigger {
+      width: 100%;
+      background: linear-gradient(150deg, rgba(84, 18, 45, 0.92), rgba(43, 8, 22, 0.95));
+      border: 1px solid rgba(255, 133, 176, 0.34);
+      border-radius: 22px;
+      padding: 18px 16px;
+      color: #ffffff;
+      font-family: 'Cairo', sans-serif;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .letter-trigger:hover {
+      border-color: rgba(255, 155, 191, 0.6);
+    }
+
+    .letter-trigger:active {
+      transform: scale(0.99);
+    }
+
+    .wax-seal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #ff568f, #c91d5b);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 18px rgba(255, 79, 139, 0.35);
+    }
+
+    .letter-trigger-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .letter-trigger-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .romantic-collapse {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(10px);
+      transition: max-height 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.95s ease 0.12s,
+                  transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .romantic-collapse.open {
+      max-height: 2600px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-body-paper {
+      margin-top: 14px;
+      background: rgba(24, 5, 13, 0.84);
+      border: 1px solid rgba(255, 133, 176, 0.24);
+      border-radius: 22px;
+      padding: 22px 18px;
+      font-family: 'Amiri', serif;
+      font-size: 19px;
+      line-height: 2;
+      color: #fff3f7;
+    }
+
+    .letter-body-paper p {
+      margin-bottom: 14px;
+    }
+
+    .letter-body-paper p:last-child {
+      margin-bottom: 0;
+    }
+
+    .reassurance-paper {
+      margin-top: 14px;
+      background: linear-gradient(160deg, rgba(64, 13, 34, 0.92), rgba(27, 5, 14, 0.95));
+      border: 1px solid rgba(255, 145, 184, 0.35);
+      border-radius: 22px;
+      padding: 22px 18px;
+      font-family: 'Amiri', serif;
+      font-size: 18.5px;
+      line-height: 1.95;
+      color: #fff6f9;
+    }
+
+    .reassurance-paper p {
+      margin-bottom: 12px;
+    }
+
+    .reassurance-paper p:last-child {
+      margin-bottom: 0;
+    }
+
+    .memories-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .polaroid-card {
+      background: #ffffff;
+      color: #240914;
+      border-radius: 20px;
+      padding: 12px 12px 16px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
+    }
+
+    .polaroid-frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #230813;
+    }
+
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-caption {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #2c0b18;
+    }
+
+    .flip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 118px;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: relative;
+      width: 100%;
+      min-height: 118px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(224, 52, 114, 0.25);
+    }
+
+    .flip-front {
+      background: var(--flip-front);
+      border: 1px solid rgba(255, 220, 233, 0.35);
+    }
+
+    .flip-front-label {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .flip-front-sub {
+      font-size: 12px;
+      color: rgba(255, 245, 249, 0.9);
+    }
+
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      background: var(--flip-back);
+      border: 1px solid rgba(255, 230, 239, 0.42);
+      transform: rotateY(180deg);
+    }
+
+    .flip-back-text {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.75;
+      color: #ffffff;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .bottom-heart-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 35;
+      width: calc(100% - 28px);
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .heart-toast-message {
+      width: 100%;
+      background: rgba(34, 7, 19, 0.94);
+      border: 1px solid rgba(255, 136, 178, 0.36);
+      color: #ffe6ef;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .heart-toast-message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .send-heart-btn {
+      pointer-events: auto;
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 214, 229, 0.45);
+      background: linear-gradient(135deg, #ff5892 0%, #dc2c6b 100%);
+      color: #ffffff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(220, 44, 107, 0.45);
+      transition: transform 0.2s ease;
+    }
+
+    .send-heart-btn:active {
+      transform: scale(0.98);
+    }
+
+    .heart-count-badge {
+      background: #ffffff;
+      color: #d62867;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 420px) {
+      .counter-num {
+        font-size: 19px;
+      }
+      .hero-couple {
+        font-size: 24px;
+      }
+      .side-audio-widget {
+        top: 86px;
+        left: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-hearts" id="ambientHearts"></div>
+
+  <div class="side-audio-widget" id="sideAudioWidget" aria-label="مشغل الأغنية">
+    <button type="button" class="side-play-btn" id="sidePlayBtn" title="تشغيل أو إيقاف الأغنية">▶</button>
+    <div class="side-audio-info">
+      <span class="side-audio-title">أغنيتنا 🎶</span>
+      <span class="side-audio-time" id="audioTimeDisplay">0:00 / --:--</span>
+    </div>
+    <div class="eq-bars" aria-hidden="true">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </div>
+    <audio id="giftAudio" preload="metadata" src="https://files.catbox.moe/p9dtd9.mp3"></audio>
+  </div>
+
+  <section class="lock-screen" id="lockScreen" aria-label="شاشة القفل">
+    <div class="lock-card">
+      <div class="lock-badge-circle">❤️</div>
+      <div class="lock-tag">هدية خاصة جداً 💌</div>
+      <h1 class="lock-title">إسلام ❤️ ندوشتي</h1>
+      <p class="lock-subtitle">
+        المكان ده مقفول بكلمة سر خاصة بينا إحنا وبس..<br />
+        اكتبي تاريخنا المميز عشان تفتحي هديتك
+      </p>
+      <input
+        type="text"
+        id="passInput"
+        class="pass-input"
+        placeholder="اكتبي كلمة السر"
+        autocomplete="off"
+      />
+      <button type="button" class="unlock-btn" id="unlockBtn">افتحي هديتك ❤️</button>
+      <div class="lock-error" id="lockError"></div>
+      <button type="button" class="forgot-btn" id="forgotBtn">نسيتي كلمة السر؟</button>
+      <div class="hint-box" id="hintBox">تلميح صغير: تاريخنا المميز يا ندوشتي ❤️</div>
+    </div>
+  </section>
+
+  <main class="gift-container" id="giftContent">
+    <header class="hero-box">
+      <h2 class="hero-couple">إسلام &amp; ندوشتي</h2>
+      <p class="hero-quote">كل لحظة معاكي هي بداية جديدة لحياة أحلى، ومكاننا ده شاهد على كل حاجة حلوة بينا.</p>
+      <div class="audio-status-note" id="audioStatusNote"></div>
+    </header>
+
+    <section class="section-card">
+      <h3 class="section-title">عدّاد ذكرياتنا الحلوة</h3>
+      <p class="section-sub">من أول يوم بدأنا فيه حكايتنا سوا</p>
+      <div class="counter-grid">
+        <div class="counter-box">
+          <div class="counter-num" id="daysVal">0</div>
+          <div class="counter-label">يوم</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="hoursVal">00</div>
+          <div class="counter-label">ساعة</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="minsVal">00</div>
+          <div class="counter-label">دقيقة</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="secsVal">00</div>
+          <div class="counter-label">ثانية</div>
+        </div>
+      </div>
+      <div class="counter-date-caption">منذ 24 / 10 / 2026</div>
+    </section>
+
+    <section class="section-card">
+      <button type="button" class="letter-trigger" id="letterTrigger" aria-expanded="false">
+        <div class="wax-seal-pill">💌 ختم القلب</div>
+        <div class="letter-trigger-title">رسالة من قلبي ليكي يا ندوشتي</div>
+        <div class="letter-trigger-hint">اضغطي هنا عشان تفتحي الرسالة</div>
+      </button>
+
+      <div class="romantic-collapse" id="romanticLetterCollapse">
+        <div class="letter-body-paper">
+          <p>كلها كام يوم وداخل السنة الجديدة وأنا معايا أجمل وأحن بنوتة في الدنيا كلها. عاوز أقولك إنك أحلى حاجة حصلتلي في حياتي، إنتي عوضي وكل حياتي بجد. أنا بحبك أوي أوي يابنتي بجد بختي بيكي، يعني إنك معايا كده وتحبيني كل الحب ده، إنتي نعمة كبيرة أوي من عند ربنا. إنتي أجمل هدية وأجمل بنوتة في الدنيا كلها، ربنا يعلم أنا بحبك إزاي بجد، إنتي أخدتي كل الحب اللي في الدنيا كله ليكي لوحدك. إنتي عندي بالدنيا كلها، إنتي غيرتي حياتي كلها ونورتيها، خليتيني دايماً مبسوط من غير ما تعملي حاجة بجد، وجودك في حياتي مخليني أسعد إنسان في الدنيا دي ومش عاوز أي حاجة غيرك. بجد إنتي خليتي قلبي دايماً مبسوط بسببك، إنتي ربنا يديمك ليا نور عيني وربنا ما يحرمني منك أبداً يا أغلى الناس. عاوز أقولك إني بجد بعشقك وبعشق كل حاجة معاكي، ربنا يديمك في حياتي يا رب وتفضلي دايماً جنبي كده. وأنا قد وعدي ليكي ياعيوني، وعمري في يوم ما أندم على حبك ولا هتخلى عنك لحظة يا عمري، وهعيش معاك العمر كله وعمري ما أتخلى عنك لحظة يا عمري. إني بحبك أوي وهفضل أحبك العمر كله يا أجمل وأحن بنوتة في الدنيا كلها 🥺🫂❤️❤️❤️❤️🥺</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h3 class="section-title">أجمل ذكرياتنا سوا 📸</h3>
+      <p class="section-sub">كل صورة بينا بتحكي حكاية حب عمرها ما بتخلص ❤️</p>
+      <div class="memories-stack">
+        <article class="polaroid-card">
+          <div class="polaroid-frame">
+            <img src="https://files.catbox.moe/06lavi.jpeg" alt="أمان قلبي وروحي" />
+          </div>
+          <div class="polaroid-caption">أمان قلبي وروحي 🥰</div>
+        </article>
+
+        <article class="polaroid-card">
+          <div class="polaroid-frame">
+            <img src="https://files.catbox.moe/0eou9y.jpeg" alt="ضحكتك بالدنيا كلها" />
+          </div>
+          <div class="polaroid-caption">ضحكتك بالدنيا كلها ✨</div>
+        </article>
+
+        <article class="polaroid-card">
+          <div class="polaroid-frame">
+            <img src="https://files.catbox.moe/gxrgk4.jpeg" alt="أحلى أيام عمري معاكي" />
+          </div>
+          <div class="polaroid-caption">أحلى أيام عمري معاكي ❤️</div>
+        </article>
+
+        <article class="polaroid-card">
+          <div class="polaroid-frame">
+            <img src="https://files.catbox.moe/e9zw0b.jpeg" alt="دايماً سوا يا ندوشتي" />
+          </div>
+          <div class="polaroid-caption">دايماً سوا يا ندوشتي 💕</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="reassurance-paper">
+        <p>يا روح قلبي، عاوزك تطمني على الآخر وما تشيليش هم أي تعب بتعدي بيه دلوقتي.. فترة وهتعدي على خير وهتخفي وتقومي بالسلامة وترجعي بخير وأحسن وأقوى من الأول، وضحكتك الحلوة هتنور دنيتي من تاني. أنا جنبك في كل لحظة، في تعبك قبل فرحك، ومش هسيب إيدك أبداً. بكرة نفرح سوا، وربنا يجمعنا في بيت واحد ونتجوز ونحقق كل اللي بنحلم بيه، ومفيش أي حاجة في الدنيا دي كلها هتمنعنا إننا نكون مع بعض أو تفرقنا. إنتي نصيبي وقدري الحلو، وهنفضل مع بعض العمر كله لحد آخر نفس فيا 💍❤️🫂</p>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h3 class="section-title">كروت من قلبي ليكي</h3>
+      <p class="section-sub">اضغطي على أي كارت عشان يتقلب ويكشف الكلام</p>
+      <div class="flip-list">
+        <div class="flip-card" role="button" tabindex="0" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-front-label">السبب الأول ✨</div>
+              <div class="flip-front-sub">اضغطي لقلب الكارت</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-back-text">لأن وجودك في حياتي بيخلي كل حاجة صعبة تهون، وبيملي يومي فرحة وأمان ❤️</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" role="button" tabindex="0" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-front-label">السبب الثاني 💕</div>
+              <div class="flip-front-sub">اضغطي لقلب الكارت</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-back-text">لأن حنيتك وطيبة قلبك مفيش زيهم في الدنيا، ونورتي حياتي كلها بنورك 💖</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" role="button" tabindex="0" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-front-label">السبب الثالث 🌸</div>
+              <div class="flip-front-sub">اضغطي لقلب الكارت</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-back-text">لأنك بنوتي وحبيبتي وكل دنيتي، ومش عاوز أي حاجة من الدنيا غيرك إنتي وبس ✨</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" role="button" tabindex="0" aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-front-label">وعدي ليكي 💍</div>
+              <div class="flip-front-sub">اضغطي لقلب الكارت</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-back-text">هفضل قد وعدي ليكي وبحبك العمر كله، وهنتجوز ونكون مع بعض ومفيش حاجة هتمنعنا أبداً ❤️</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">صنع بكل حب من إسلام إلى ندوشتي ❤️ • 2026 - للأبد</div>
+  </main>
+
+  <div class="bottom-heart-bar" id="bottomHeartBar">
+    <div class="heart-toast-message" id="heartToast"></div>
+    <button type="button" class="send-heart-btn" id="sendHeartBtn">
+      <span>ابعتي قلب لإسلام ❤️</span>
+      <span class="heart-count-badge" id="heartCountBadge">0</span>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      const CORRECT_PASS = '1/1';
+      const START_DATE = new Date(2026, 9, 24, 0, 0, 0);
+
+      const lockScreen = document.getElementById('lockScreen');
+      const passInput = document.getElementById('passInput');
+      const unlockBtn = document.getElementById('unlockBtn');
+      const lockError = document.getElementById('lockError');
+      const forgotBtn = document.getElementById('forgotBtn');
+      const hintBox = document.getElementById('hintBox');
+      const giftContent = document.getElementById('giftContent');
+
+      const audio = document.getElementById('giftAudio');
+      const sideAudioWidget = document.getElementById('sideAudioWidget');
+      const sidePlayBtn = document.getElementById('sidePlayBtn');
+      const audioTimeDisplay = document.getElementById('audioTimeDisplay');
+      const audioStatusNote = document.getElementById('audioStatusNote');
+
+      const letterTrigger = document.getElementById('letterTrigger');
+      const romanticLetterCollapse = document.getElementById('romanticLetterCollapse');
+
+      const sendHeartBtn = document.getElementById('sendHeartBtn');
+      const heartCountBadge = document.getElementById('heartCountBadge');
+      const heartToast = document.getElementById('heartToast');
+      const ambientHearts = document.getElementById('ambientHearts');
+
+      let heartCount = 0;
+      let toastTimer = null;
+
+      const sweetHeartMessages = [
+        'كل نبضة في قلبي بتقول بحبك يا ندوشتي ❤️✨',
+        'قلبك وصل لإسلام وفرحه جداً يا أحلى ندوشتي 💕',
+        'هتخفي وتقومي بالسلامة وهنكون مع بعض دايماً يا ندوشتي 🌸',
+        'أجمل بنوتة في الدنيا ومستقبلنا سوا بإذن الله ❤️'
+      ];
+
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '--:--';
+        const total = Math.floor(sec);
+        const mins = Math.floor(total / 60);
+        const rem = total % 60;
+        return mins + ':' + (rem < 10 ? '0' : '') + rem;
+      }
+
+      function updateAudioClock() {
+        const currentStr = formatTime(audio.currentTime);
+        const durationStr = formatTime(audio.duration);
+        audioTimeDisplay.textContent = currentStr + ' / ' + durationStr;
+      }
+
+      function setPlayingUI(isPlaying) {
+        if (isPlaying) {
+          sideAudioWidget.classList.add('playing');
+          sidePlayBtn.textContent = '❚❚';
+        } else {
+          sideAudioWidget.classList.remove('playing');
+          sidePlayBtn.textContent = '▶';
+        }
+      }
+
+      sidePlayBtn.addEventListener('click', function () {
+        if (audio.paused) {
+          audioStatusNote.textContent = '';
+          audio.play().catch(function () {
+            audioStatusNote.textContent = 'اضغطي مرة تانية لتشغيل الأغنية.';
+          });
+        } else {
+          audio.pause();
+        }
+      });
+
+      audio.addEventListener('loadedmetadata', updateAudioClock);
+      audio.addEventListener('durationchange', updateAudioClock);
+      audio.addEventListener('timeupdate', updateAudioClock);
+      audio.addEventListener('play', function () {
+        setPlayingUI(true);
+        audioStatusNote.textContent = '';
+      });
+      audio.addEventListener('pause', function () {
+        setPlayingUI(false);
+      });
+      audio.addEventListener('ended', function () {
+        setPlayingUI(false);
+        updateAudioClock();
+      });
+      audio.addEventListener('error', function () {
+        setPlayingUI(false);
+        audioStatusNote.textContent = 'تعذر إكمال بث الأغنية من الرابط الآن.';
+      });
+
+      function attemptUnlock() {
+        const val = (passInput.value || '').trim();
+        if (val === CORRECT_PASS) {
+          lockError.textContent = '';
+          lockScreen.classList.add('unlocked');
+          giftContent.classList.add('visible');
+          audio.play().catch(function () {});
+        } else {
+          lockError.textContent = 'كلمة السر غير صحيحة، جربي تاني يا ندوشتي ❤️';
+        }
+      }
+
+      unlockBtn.addEventListener('click', attemptUnlock);
+      passInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          attemptUnlock();
+        }
+      });
+
+      forgotBtn.addEventListener('click', function () {
+        hintBox.classList.toggle('visible');
+      });
+
+      function updateCounter() {
+        const now = new Date();
+        let diffSec = Math.floor((now.getTime() - START_DATE.getTime()) / 1000);
+        if (diffSec < 0) diffSec = 0;
+
+        const days = Math.floor(diffSec / 86400);
+        const hours = Math.floor((diffSec % 86400) / 3600);
+        const mins = Math.floor((diffSec % 3600) / 60);
+        const secs = diffSec % 60;
+
+        document.getElementById('daysVal').textContent = String(days);
+        document.getElementById('hoursVal').textContent = String(hours).padStart(2, '0');
+        document.getElementById('minsVal').textContent = String(mins).padStart(2, '0');
+        document.getElementById('secsVal').textContent = String(secs).padStart(2, '0');
+      }
+
+      updateCounter();
+      setInterval(updateCounter, 1000);
+
+      letterTrigger.addEventListener('click', function () {
+        const isOpen = romanticLetterCollapse.classList.toggle('open');
+        letterTrigger.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      document.querySelectorAll('.flip-card').forEach(function (card) {
+        function toggleCard() {
+          const flipped = card.classList.toggle('flipped');
+          card.setAttribute('aria-pressed', String(flipped));
+        }
+        card.addEventListener('click', toggleCard);
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleCard();
+          }
+        });
+      });
+
+      sendHeartBtn.addEventListener('click', function () {
+        heartCount += 1;
+        heartCountBadge.textContent = String(heartCount);
+
+        const msg = sweetHeartMessages[(heartCount - 1) % sweetHeartMessages.length];
+        heartToast.textContent = msg;
+        heartToast.classList.add('show');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          heartToast.classList.remove('show');
+        }, 3200);
+      });
+
+      const heartGlyphs = ['❤️', '💗', '💖', '💕'];
+      for (let i = 0; i < 14; i++) {
+        const h = document.createElement('span');
+        h.className = 'falling-heart';
+        h.textContent = heartGlyphs[i % heartGlyphs.length];
+        h.style.left = ((i * 7.3) % 96) + '%';
+        h.style.fontSize = (13 + (i % 4) * 4) + 'px';
+        h.style.animationDuration = (8 + (i % 5) * 2.2) + 's';
+        h.style.animationDelay = ((i % 6) * 1.3) + 's';
+        ambientHearts.appendChild(h);
+      }
+    })();
+  </script>
+</body>
+</html>
